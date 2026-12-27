@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Academic, research and technology portfolio">
+<title>Your Name | Academic & Research Portfolio</title>
+<style>
+:root{--navy:#101b35;--blue:#315bd6;--pale:#edf2ff;--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#66718a;--line:#e4e9f2;--shadow:0 14px 40px #17294b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1140px,calc(100% - 36px));margin:auto}
+header{height:72px;position:sticky;top:0;z-index:20;background:#f7f9fdef;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{font-weight:850;letter-spacing:-.04em;font-size:1.1rem}.logo b{color:var(--blue)}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:.9rem}.navlinks a:hover{color:var(--blue)}.nav-actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:700;color:var(--ink)}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.dark{background:var(--navy);color:white;border-color:var(--navy)}.btn.danger{color:#b42318;border-color:#f2c9c5}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.menu{display:none}
+.hero{background:radial-gradient(circle at 85% 20%,#dfe8ff 0,transparent 26%),linear-gradient(120deg,#fff,#f1f5ff);padding:84px 0}.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:45px;align-items:center}.eyebrow,.kicker{color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:8px;height:8px;background:#39b58a;border-radius:50%;margin-right:9px}h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.04;letter-spacing:-.065em;margin:16px 0}h1 span{color:var(--blue)}.lead{font-size:1.1rem;color:var(--muted);max-width:670px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.profile{background:var(--navy);color:#fff;padding:28px;border-radius:25px;min-height:310px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}.avatar{width:72px;height:72px;border-radius:20px;background:#e3eaff;color:var(--blue);display:grid;place-items:center;font-size:1.45rem;font-weight:900}.profile h2{font-size:1.6rem;line-height:1.2;margin:24px 0 8px}.profile p{color:#c5cee2;margin:0}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}.chip{border:1px solid #ffffff36;border-radius:30px;padding:5px 10px;font-size:.78rem;color:#e6ecfa}
+section{padding:72px 0}.section-head{max-width:700px;margin-bottom:28px}.section-title{font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.05em;margin:7px 0 10px}.intro{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 4px 18px #17294b06}.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:0;color:var(--muted)}.iconbox{width:42px;height:42px;background:var(--pale);color:var(--blue);display:grid;place-items:center;border-radius:12px;font-weight:900;margin-bottom:16px}.meta{color:var(--blue);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}.timeline{border-left:2px solid var(--line);padding-left:24px;margin-left:7px;display:grid;gap:22px}.timeline-item{position:relative}.timeline-item:before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}.timeline-item h3{margin:0}.timeline-item p{margin:3px 0;color:var(--muted)}.taglist{display:flex;gap:9px;flex-wrap:wrap}.tag{background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:#48546c}.contact{background:var(--navy);color:white;border-radius:24px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:25px}.contact p{color:#c5cee2}.contact .btn{background:#fff;color:var(--navy)}footer{padding:28px 0;color:var(--muted);font-size:.86rem}.footerrow{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.admin{display:none;position:fixed;inset:0;z-index:50;background:#0c1426cc;overflow:auto;padding:24px}.admin.open{display:block}.admin-shell{max-width:1050px;margin:20px auto;background:var(--bg);border-radius:20px;overflow:hidden;box-shadow:0 25px 90px #0005}.admin-top{background:var(--navy);color:#fff;padding:18px 23px;display:flex;justify-content:space-between;align-items:center}.admin-body{padding:22px}.admin-note{background:#fff7df;border:1px solid #f1dda3;color:#72520b;padding:12px 15px;border-radius:12px;margin-bottom:18px;font-size:.9rem}.admin-grid{display:grid;grid-template-columns:220px 1fr;gap:18px}.tabs{display:grid;gap:7px;align-content:start}.tab{padding:10px 12px;border:1px solid var(--line);background:#fff;border-radius:10px;text-align:left;cursor:pointer}.tab.active{background:var(--pale);border-color:#b9caff;color:var(--blue);font-weight:800}.editor{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}.field{display:grid;gap:5px;margin-bottom:13px}.field label{font-size:.84rem;font-weight:750}.field input,.field textarea,.field select{width:100%;border:1px solid #d9dfeb;border-radius:9px;padding:10px;background:#fff;color:var(--ink)}.field textarea{min-height:90px;resize:vertical}.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.item-edit{border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}.item-edit h4{margin:0 0 8px}.muted{color:var(--muted);font-size:.88rem}.hidden{display:none!important}.loginbox{max-width:410px;margin:65px auto;background:white;padding:28px;border-radius:18px}.loginbox h2{margin-top:0}.loginbox .field{margin-top:14px}.status{font-size:.85rem;color:#28744e;margin-top:9px;min-height:20px}
+@media(max-width:850px){.hero-grid,.contact{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:71px;left:0;right:0;background:white;padding:18px;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.show{display:flex}.menu{display:inline-block}.admin-grid{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}.grid,.two{grid-template-columns:1fr}.hero{padding:58px 0}.profile{min-height:260px}section{padding:55px 0}.admin{padding:8px}.admin-body{padding:12px}.tabs{grid-template-columns:1fr 1fr}.admin-top{padding:14px}.section-title{font-size:2rem}}
+
+/* DARK MODE THEME */
+:root{color-scheme:dark;--navy:#080d18;--blue:#8aa7ff;--pale:#202c45;--bg:#0b1120;--card:#131c2d;--ink:#e8edf7;--muted:#a2aec4;--line:#29364c;--shadow:0 14px 40px #0008}
+body{background:var(--bg);color:var(--ink)}
+header{background:#0b1120ed;border-color:var(--line)}
+.navlinks{color:var(--muted)}
+.navlinks.show{background:#111b2c;border-color:var(--line)}
+.btn{background:#172338;color:var(--ink);border-color:#34435d}
+.btn.primary{background:#5278ed;color:#fff;border-color:#5278ed}
+.btn.dark{background:#080d18;color:#fff;border-color:#080d18}
+.btn.danger{color:#ffaaa5;border-color:#713b42;background:#2b1b25}
+.hero{background:radial-gradient(circle at 85% 20%,#26375c 0,transparent 29%),linear-gradient(120deg,#0b1120,#111c30)}
+.eyebrow,.kicker,.meta{color:#9bb2ff}
+h1 span{color:#9bb2ff}
+.lead,.intro,.card p,.timeline-item p{color:var(--muted)}
+.profile{background:#182640;color:#f4f7ff}
+.avatar{background:#293a5d;color:#a9bdff}
+.profile p,.contact p{color:#c0cbe0}
+.card{background:var(--card);border-color:var(--line);box-shadow:0 4px 18px #0003}
+.iconbox{background:#202e49;color:#a9bdff}
+.timeline{border-color:var(--line)}
+.timeline-item:before{border-color:var(--bg);background:#8aa7ff}
+.tag{background:#172338;border-color:#34435d;color:#d1daea}
+.contact{background:#182640;color:#f4f7ff}
+.contact .btn{background:#e8edf7;color:#101827}
+footer{color:var(--muted)}
+.admin{background:#020611d9}
+.admin-shell{background:var(--bg)}
+.admin-top{background:#080d18}
+.admin-note{background:#302817;border-color:#6b5425;color:#f2d995}
+.tab,.editor,.item-edit,.loginbox{background:var(--card);border-color:var(--line);color:var(--ink)}
+.tab.active{background:#202e49;border-color:#536fae;color:#a9bdff}
+.field input,.field textarea,.field select{background:#0d1728;color:var(--ink);border-color:#3a4962}
+.field input::placeholder,.field textarea::placeholder{color:#8492aa}
+.status{color:#76d6a4}
+@media(max-width:850px){.navlinks{background:#111b2c}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="logo" href="#home">YOUR<b>NAME.</b></a>
+<div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#education">Education</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<div class="nav-actions"><button class="btn" id="adminOpen">Admin Login</button><button class="btn menu" id="menuBtn">☰</button></div>
+</nav></header>
+<main id="site">
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div><div class="eyebrow">Academic · Research · Technology</div><h1 id="heroTitle">Hello, I'm<br><span>Your Name.</span></h1><p class="lead" id="heroBio">An Engineering Technology undergraduate interested in research, innovation, and applying technology to real-world challenges.</p><div class="actions"><a class="btn primary" href="#projects">Explore my work</a><a class="btn" href="#contact">Get in touch</a></div></div>
+<aside class="profile"><div class="avatar" id="initials">YN</div><div><h2 id="heroMotto">Curiosity.<br>Research. Innovation.</h2><p id="heroTagline">Learning continuously and turning ideas into practical outcomes.</p><div class="chips"><span class="chip">Engineering Technology</span><span class="chip">Undergraduate</span></div></div></aside>
+</div></section>
+<section id="about"><div class="wrap"><div class="section-head"><div class="kicker">01 / Profile</div><h2 class="section-title">About me</h2><p class="intro" id="aboutIntro">A short introduction to my academic background, interests, and approach to learning.</p></div><div class="two"><article class="card"><h3>Personal profile</h3><p id="aboutText">I enjoy discovering how things work, learning about emerging technologies, and combining theoretical knowledge with practical skills. I value curiosity, teamwork, knowledge sharing, and continuous improvement.</p></article><article class="card"><h3>Current focus</h3><p id="focusText">Developing technical knowledge through coursework, practical experiments, independent learning, and project-based work.</p></article></div></div></section>
+<section id="education"><div class="wrap"><div class="section-head"><div class="kicker">02 / Education</div><h2 class="section-title">Academic journey</h2><p class="intro">Education, qualifications, and relevant training.</p></div><div class="card"><div class="timeline" id="educationList"></div></div></div></section>
+<section id="research"><div class="wrap"><div class="section-head"><div class="kicker">03 / Research</div><h2 class="section-title">Research interests</h2><p class="intro">Topics and disciplines I am exploring.</p></div><div class="grid" id="researchList"></div></div></section>
+<section id="projects"><div class="wrap"><div class="section-head"><div class="kicker">04 / Portfolio</div><h2 class="section-title">Projects & innovations</h2><p class="intro">Selected academic, technical, and personal projects.</p></div><div class="grid" id="projectsList"></div></div></section>
+<section id="publications"><div class="wrap"><div class="section-head"><div class="kicker">05 / Knowledge sharing</div><h2 class="section-title">Publications & presentations</h2><p class="intro">Research papers, reports, posters, presentations, and other academic outputs.</p></div><div class="grid" id="publicationsList"></div></div></section>
+<section id="experience"><div class="wrap"><div class="section-head"><div class="kicker">06 / Experience</div><h2 class="section-title">Experience & activities</h2><p class="intro">Leadership, volunteering, training, and professional development.</p></div><div class="card"><div class="timeline" id="experienceList"></div></div></div></section>
+<section id="skills"><div class="wrap"><div class="section-head"><div class="kicker">07 / Capabilities</div><h2 class="section-title">Skills & tools</h2><p class="intro">A living record of technical and transferable skills.</p></div><div class="taglist" id="skillsList"></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div><div class="kicker" style="color:#a9bdff">08 / Contact</div><h2 class="section-title">Let's connect.</h2><p>For academic discussions, project collaboration, or professional enquiries.</p></div><div><p><b>Email:</b> <span id="emailText">your-email@example.com</span></p><p><b>Location:</b> <span id="locationText">Sri Lanka</span></p><p><b>Links:</b> <span id="linksText">Add LinkedIn / GitHub links in Admin.</span></p><a class="btn" id="emailLink" href="mailto:your-email@example.com">Send an email</a></div></div></div></section>
+</main>
+<footer><div class="wrap footerrow"><span>© <span id="year"></span> <span id="footerName">Your Name</span>. All rights reserved.</span><span>Academic & Research Portfolio</span></div></footer>
+
+<div class="admin" id="admin">
+<div class="admin-shell">
+<div class="admin-top"><b>Portfolio Content Manager</b><button class="btn" id="closeAdmin">Close ✕</button></div>
+<div class="admin-body">
+<div class="loginbox" id="loginBox"><h2>Admin login</h2><p class="muted">Sign in to edit your portfolio content on this device.</p><div class="field"><label>Admin password</label><input type="password" id="passwordInput" placeholder="Enter password"></div><button class="btn primary" id="loginBtn">Login</button><div class="status" id="loginStatus"></div></div>
+<div id="dashboard" class="hidden">
+<div class="admin-note"><b>Prototype security notice:</b> This demo stores content in this browser and uses a front-end password gate. It is not secure authentication for a public website. Before publishing, connect a server-side login and database. Export your content regularly.</div>
+<div class="admin-grid"><div class="tabs" id="tabs"></div><div class="editor" id="editor"></div></div>
+<div class="editor-actions"><button class="btn" id="exportBtn">Export backup JSON</button><label class="btn" for="importFile">Import backup JSON</label><input class="hidden" type="file" id="importFile" accept="application/json"><button class="btn danger" id="resetBtn">Reset sample content</button></div>
+</div></div></div></div>
+<script>
+const sample = {
+ name:"Your Name", initials:"YN", roleBio:"An Engineering Technology undergraduate interested in research, innovation, and applying technology to real-world challenges.",
+ motto:"Curiosity.\\nResearch. Innovation.", tagline:"Learning continuously and turning ideas into practical outcomes.",
+ aboutIntro:"A short introduction to my academic background, interests, and approach to learning.",
+ aboutText:"I enjoy discovering how things work, learning about emerging technologies, and combining theoretical knowledge with practical skills. I value curiosity, teamwork, knowledge sharing, and continuous improvement.",
+ focusText:"Developing technical knowledge through coursework, practical experiments, independent learning, and project-based work.",
+ email:"your-email@example.com", location:"Sri Lanka", links:"Add LinkedIn / GitHub links in Admin.",
+ education:[
+  {title:"Undergraduate Degree in Engineering Technology",place:"[University name]",date:"[Start year – Expected graduation]",description:"Relevant study areas: electronics, computing, materials science, programming, and applied technology."},
+  {title:"Previous qualification",place:"[School / institution]",date:"[Year completed]",description:"Add your qualification details here."}
+ ],
+ research:[
+  {title:"Nanotechnology",description:"Nanomaterials, nanoscale applications, and advanced materials."},
+  {title:"Electronics & Sensors",description:"Electronic circuits, embedded systems, and sensing technologies."},
+  {title:"Computing & Software",description:"Programming, software development, databases, and digital systems."}
+ ],
+ projects:[
+  {title:"Nanotechnology application study",type:"Academic project",description:"A study exploring a selected nanotechnology application, its principles, benefits, and limitations.",link:""},
+  {title:"Electronics prototype",type:"Technical project",description:"A practical electronics activity involving circuit design, component selection, testing, and troubleshooting.",link:""},
+  {title:"Academic data management system",type:"Software project",description:"A concept for organizing academic information, subjects, credits, notes, and resources.",link:""}
+ ],
+ publications:[
+  {title:"Add a publication or report",type:"Report / paper",description:"Add the title, authors, year, abstract, and a link to the document.",link:""}
+ ],
+ experience:[
+  {title:"Leadership / volunteering activity",place:"[Organization]",date:"[Year]",description:"Describe your role, contribution, and what you learned."}
+ ],
+ skills:["Basic Programming","Electronics Fundamentals","Technical Research","Problem Solving","Teamwork","Communication","Documentation","Continuous Learning"]
+};
+let data;
+try{data=JSON.parse(localStorage.getItem("academicPortfolioData"))||sample}catch(e){data=sample}
+const sections=[
+ ["profile","Profile"],["education","Education"],["research","Research interests"],["projects","Projects"],["publications","Publications"],["experience","Experience"],["skills","Skills"],["contact","Contact"]
+];
+let active="profile";
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("academicPortfolioData",JSON.stringify(data));render();$("saveStatus")&&($("saveStatus").textContent="Saved in this browser.");}
+function safe(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const name=data.name||"Your Name";
+ $("heroTitle").innerHTML="Hello, I'm<br><span>"+safe(name)+".</span>";
+ $("heroBio").textContent=data.roleBio;$("initials").textContent=data.initials||"YN";
+ $("heroMotto").innerHTML=safe(data.motto||"").replace(/\n/g,"<br>");$("heroTagline").textContent=data.tagline||"";
+ $("aboutIntro").textContent=data.aboutIntro;$("aboutText").textContent=data.aboutText;$("focusText").textContent=data.focusText;
+ $("educationList").innerHTML=data.education.map(x=>`<div class="timeline-item"><h3>${safe(x.title)}</h3><p><b>${safe(x.place)}</b> · ${safe(x.date)}</p><p>${safe(x.description)}</p></div>`).join("");
+ $("researchList").innerHTML=data.research.map((x,i)=>`<article class="card"><div class="iconbox">0${i+1}</div><h3>${safe(x.title)}</h3><p>${safe(x.description)}</p></article>`).join("");
+ const makeCards=(items)=>items.map(x=>`<article class="card"><div class="meta">${safe(x.type||"")}</div><h3>${safe(x.title)}</h3><p>${safe(x.description)}</p>${x.link?`<p style="margin-top:12px"><a style="color:var(--blue);font-weight:700" href="${safe(x.link)}" target="_blank" rel="noopener">View details ↗</a></p>`:""}</article>`).join("");
+ $("projectsList").innerHTML=makeCards(data.projects);$("publicationsList").innerHTML=makeCards(data.publications);
+ $("experienceList").innerHTML=data.experience.map(x=>`<div class="timeline-item"><h3>${safe(x.title)}</h3><p><b>${safe(x.place)}</b> · ${safe(x.date)}</p><p>${safe(x.description)}</p></div>`).join("");
+ $("skillsList").innerHTML=data.skills.map(s=>`<span class="tag">${safe(s)}</span>`).join("");
+ $("emailText").textContent=data.email;$("locationText").textContent=data.location;$("linksText").textContent=data.links;
+ $("emailLink").href="mailto:"+data.email;$("footerName").textContent=name;$("year").textContent=new Date().getFullYear();
+}
+function field(label,key,value,kind="input",placeholder=""){
+ return `<div class="field"><label>${label}</label>${kind==="textarea"?`<textarea data-key="${key}">${safe(value||"")}</textarea>`:`<input data-key="${key}" value="${safe(value||"")}" placeholder="${placeholder}">`}</div>`;
+}
+function renderEditor(){
+ $("tabs").innerHTML=sections.map(([id,label])=>`<button class="tab ${active===id?"active":""}" data-tab="${id}">${label}</button>`).join("");
+ $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.tab;renderEditor()});
+ let html="";
+ if(active==="profile") html=field("Display name","name",data.name)+field("Initials (avatar)","initials",data.initials)+field("Short professional introduction","roleBio",data.roleBio,"textarea")+field("Hero heading / motto","motto",data.motto,"textarea")+field("Short tagline","tagline",data.tagline,"textarea")+field("About section introduction","aboutIntro",data.aboutIntro,"textarea")+field("About me","aboutText",data.aboutText,"textarea")+field("Current focus","focusText",data.focusText,"textarea");
+ if(active==="contact") html=field("Email address","email",data.email)+field("Location","location",data.location)+field("LinkedIn / GitHub / other links (plain text or URLs)","links",data.links,"textarea");
+ const arrays={education:["Title","Institution","Date","Description"],research:["Title","Description"],projects:["Title","Type","Description","Link"],publications:["Title","Type","Description","Link"],experience:["Role / activity","Organization","Date","Description"]};
+ if(arrays[active]){
+  const keys=active==="education"?["title","place","date","description"]:active==="research"?["title","description"]:active==="experience"?["title","place","date","description"]:["title","type","description","link"];
+  html=`<p class="muted">Edit, add, or remove entries in this section. Leave optional fields blank if not needed.</p><div id="arrayItems">${data[active].map((item,i)=>`<div class="item-edit"><h4>Entry ${i+1}</h4>${keys.map((k,j)=>field(arrays[active][j],`arr.${i}.${k}`,item[k],(k==="description"?"textarea":"input"))).join("")}<button class="btn danger removeItem" data-index="${i}">Remove entry</button></div>`).join("")}</div><button class="btn" id="addItem">+ Add entry</button>`;
+ }
+ if(active==="skills") html=field("Skills (one per line)","skillsText",data.skills.join("\n"),"textarea");
+ $("editor").innerHTML=html+`<div class="editor-actions"><button class="btn primary" id="saveBtn">Save changes</button><span class="status" id="saveStatus"></span></div>`;
+ $("editor").querySelectorAll("[data-key]").forEach(el=>el.addEventListener("input",()=>{
+  const k=el.dataset.key;if(k==="skillsText")return;
+  if(k.startsWith("arr.")){const [,i,key]=k.split(".");data[active][Number(i)][key]=el.value}
+  else data[k]=el.value;
+ }));
+ $("saveBtn").onclick=()=>{const st=$("editor").querySelector('[data-key="skillsText"]');if(st)data.skills=st.value.split("\n").map(s=>s.trim()).filter(Boolean);save();renderEditor()};
+ const add=$("addItem");if(add)add.onclick=()=>{const blank={};(active==="education"?["title","place","date","description"]:active==="research"?["title","description"]:active==="experience"?["title","place","date","description"]:["title","type","description","link"]).forEach(k=>blank[k]="");data[active].push(blank);save();renderEditor()};
+ $("editor").querySelectorAll(".removeItem").forEach(b=>b.onclick=()=>{data[active].splice(Number(b.dataset.index),1);save();renderEditor()});
+}
+$("adminOpen").onclick=()=>{$("admin").classList.add("open");$("loginBox").classList.remove("hidden");$("dashboard").classList.add("hidden");$("passwordInput").value="";$("loginStatus").textContent=""};
+$("closeAdmin").onclick=()=>$("admin").classList.remove("open");
+$("loginBtn").onclick=()=>{if($("passwordInput").value==="$achintha2004"){$("loginBox").classList.add("hidden");$("dashboard").classList.remove("hidden");renderEditor()}else $("loginStatus").textContent="Incorrect password. Try again."};
+$("passwordInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="portfolio-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed.name||!Array.isArray(parsed.projects))throw Error();data=parsed;save();renderEditor();alert("Backup imported.")}catch(err){alert("Could not import this JSON backup.")}e.target.value=""};
+$("resetBtn").onclick=()=>{if(confirm("Reset all portfolio content to the original sample?")){data=JSON.parse(JSON.stringify(sample));save();renderEditor()}};
+$("menuBtn").onclick=()=>$("navlinks").classList.toggle("show");
+$("navlinks").querySelectorAll("a").forEach(a=>a.onclick=()=>$("navlinks").classList.remove("show"));
+render();
+</script>
+</body></html>
