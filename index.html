@@ -243,7 +243,7 @@
     </div>
   </div>
 
-  <footer><div class="container footer-inner"><span id="footerText">© <span id="year"></span> P.P.A.S. Rashmika. All rights reserved.</span></div></footer>
+  <footer><div class="container footer-inner"><span id="footerText">© <span id="year"></span> P.P.A.S. Rashmika. All rights reserved.</span><span id="lastUpdated">Last updated: Dec 29, 2026</span></div></footer>
   <script>
     // Ctrl+E Admin Panel — Browser-only storage (a static site cannot secure a client-side passcode).
     const ADMIN_PASSCODE = '$achintha2004';
@@ -263,7 +263,8 @@
         stat2Val: 'Technology',
         stat2Label: 'Areas of interest',
         cvUrl: '249152-PPAS%20RASHMIKA%20CV.pdf',
-        footerName: 'P.P.A.S. Rashmika. All rights reserved.'
+        footerName: 'P.P.A.S. Rashmika. All rights reserved.',
+        lastUpdated: 'Dec 29, 2026'
       },
       about: {
         subtitle: 'Learning through coursework, experimentation and building useful things.',
@@ -375,6 +376,7 @@
     function setStatus(msg) { if (adminStatus) adminStatus.textContent = msg; }
     function saveData(msg) {
       try {
+        siteData.profile.lastUpdated = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
         renderSite();
         if (msg) setStatus(msg);
@@ -408,6 +410,8 @@
 
       const footerText = document.getElementById('footerText');
       if (footerText) footerText.innerHTML = `© ${new Date().getFullYear()} ${esc(p.footerName)}`;
+      const lastUpdatedEl = document.getElementById('lastUpdated');
+      if (lastUpdatedEl) lastUpdatedEl.textContent = `Last updated: ${p.lastUpdated || DEFAULT_DATA.profile.lastUpdated}`;
 
       // About
       const aboutSub = document.querySelector('#about .section-head p'); if (aboutSub) aboutSub.textContent = siteData.about.subtitle;
