@@ -18,7 +18,7 @@
     a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(var(--max),calc(100% - 40px));margin:auto}
     .nav-wrap{position:sticky;top:0;z-index:20;background:rgba(7,19,33,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
     nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 1.05rem "Space Grotesk";letter-spacing:.04em}.brand span{color:var(--blue)}
-    .nav-links{display:flex;gap:25px;align-items:center;color:var(--muted);font-size:.9rem}.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+    .nav-links{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:.9rem}.nav-links a{white-space:nowrap}.nav-links a:hover,.nav-links a.active{color:var(--blue)}
     .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:10px}
     .hero{min-height:620px;display:grid;grid-template-columns:1.25fr .75fr;gap:55px;align-items:center;padding:85px 0 75px}
     .eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--cyan);font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
@@ -37,29 +37,30 @@
     .kicker{color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700}.section-head h2{font-size:clamp(2rem,4vw,3rem);margin-top:8px;letter-spacing:-.04em}
     .section-head p{max-width:460px;color:var(--muted);margin:0}
     .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:25px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}.panel p{color:var(--muted);margin:0}.panel p+p{margin-top:14px}
-    .info-list{display:grid;gap:15px}.info-row{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:12px}.info-row:last-child{border:0;padding:0}.info-row span{color:var(--muted)}.info-row strong{text-align:right;font-weight:600}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(155deg,var(--panel),#0a192b);border:1px solid var(--line);border-radius:19px;padding:23px;transition:.22s;display:flex;flex-direction:column;min-height:230px}
+    .info-list{display:grid;gap:15px}.info-row{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:12px}.info-row:last-child{border:0;padding:0}.info-row span{color:var(--muted);white-space:nowrap;flex-shrink:0}.info-row strong{text-align:right;font-weight:600}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}#projects .cards{grid-template-columns:repeat(4,1fr)}.card{background:linear-gradient(155deg,var(--panel),#0a192b);border:1px solid var(--line);border-radius:19px;padding:23px;transition:.22s;display:flex;flex-direction:column;min-height:230px}
     .card:hover{transform:translateY(-5px);border-color:rgba(87,184,255,.5)}.card-icon{font-size:1.5rem;margin-bottom:17px}.card h3{font-size:1.18rem;margin-bottom:10px}.card p{color:var(--muted);font-size:.93rem;margin:0 0 17px}
     .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.tag{font-size:.74rem;color:#bfe8ff;background:rgba(87,184,255,.1);border:1px solid rgba(87,184,255,.16);padding:5px 9px;border-radius:99px}
     .project-note{font-size:.78rem;color:#f5d58b;margin-top:14px}
     .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.skill-box{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.skill-box h3{font-size:1rem;margin-bottom:13px}.skill-box ul{list-style:none;margin:0;padding:0;color:var(--muted);font-size:.9rem}.skill-box li{padding:5px 0}
     .timeline{display:grid;gap:15px}.timeline-item{display:grid;grid-template-columns:155px 1fr;gap:20px;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.timeline-item time{color:var(--cyan);font-weight:700;font-size:.86rem}.timeline-item h3{font-size:1.08rem;margin-bottom:6px}.timeline-item p{margin:0;color:var(--muted);font-size:.92rem}
-    .achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.achievement{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}.achievement strong{display:block;margin-bottom:7px}.achievement p{margin:0;color:var(--muted);font-size:.9rem}
-    .contact-box{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:34px;border-radius:22px;background:linear-gradient(110deg,rgba(35,127,193,.22),rgba(46,184,190,.1));border:1px solid rgba(87,184,255,.28)}.contact-box h2{font-size:2rem;margin-bottom:8px}.contact-box p{margin:0;color:var(--muted)}
+    .achievement-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.achievement-grid.single{grid-template-columns:1fr}.achievement-group{margin-top:28px}.achievement-group:first-of-type{margin-top:0}.achievement-group-title{font-family:"Space Grotesk";font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:0 0 14px;display:flex;align-items:center;gap:10px}.achievement-group-title:after{content:"";flex:1;height:1px;background:var(--line)}.achievement{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel)}.achievement strong{display:block;margin-bottom:7px}.achievement p{margin:0;color:var(--muted);font-size:.9rem}
+    .contact-box{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:34px;border-radius:22px;background:linear-gradient(110deg,rgba(35,127,193,.22),rgba(46,184,190,.1));border:1px solid rgba(87,184,255,.28)}.contact-box h2{font-size:2rem;margin-bottom:8px}.contact-box p{margin:0;color:var(--muted)}.contact-box .actions{margin:0}
     footer{padding:27px 0;color:var(--muted);font-size:.85rem}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
 
     /* Local portfolio editor */
-    .admin-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.68);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
-    .admin-overlay.open{display:flex}.admin-panel{width:min(620px,100%);max-height:min(88vh,850px);overflow:auto;background:#0d1d31;border:1px solid rgba(87,184,255,.35);border-radius:20px;padding:24px;box-shadow:0 25px 90px #0009}
-    .admin-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:10px}.admin-head h2{font:600 1.45rem 'Space Grotesk'}.admin-close{background:#172b42;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
-    .admin-help{font-size:.86rem;color:var(--muted);margin:0 0 18px}.admin-form{display:grid;gap:13px}.admin-form label{display:grid;gap:6px;color:#c9d8e8;font-size:.86rem}.admin-form input,.admin-form textarea{width:100%;background:#071321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}.admin-form textarea{min-height:85px;resize:vertical}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.admin-status{color:var(--cyan);font-size:.84rem;min-height:1.3em;margin-top:12px}
+    .admin-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.74);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:14px}
+    .admin-overlay.open{display:flex}.admin-panel{width:min(1180px,96vw);height:min(94vh,960px);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;background:#0d1d31;border:1px solid rgba(87,184,255,.38);border-radius:20px;padding:22px 26px;box-shadow:0 25px 90px #000b}
+    .admin-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:6px;flex-shrink:0}.admin-head h2{font:600 1.5rem 'Space Grotesk'}.admin-close{background:#172b42;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+    .admin-help{font-size:.87rem;color:var(--muted);margin:0 0 12px;flex-shrink:0}.admin-form{display:grid;gap:14px}.admin-form label{display:grid;gap:6px;color:#c9d8e8;font-size:.88rem}.admin-form input,.admin-form textarea,.admin-form select{width:100%;background:#071321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit}.admin-form textarea{min-height:96px;resize:vertical;line-height:1.5}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.admin-status{color:var(--cyan);font-size:.86rem;min-height:1.3em;margin-top:10px;flex-shrink:0}
+    .admin-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-shrink:0}.admin-tab{background:#09192a;color:var(--muted);border:1px solid var(--line);padding:9px 15px;border-radius:99px;font-size:.85rem;font-weight:600;cursor:pointer;transition:.18s}.admin-tab:hover{color:var(--text);border-color:rgba(87,184,255,.45)}.admin-tab.active{background:linear-gradient(110deg,#258fe0,#42c8dc);color:#031321;border-color:transparent}
+    .admin-login{display:grid;gap:14px;width:100%;max-width:440px;margin:auto;padding:28px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);box-shadow:0 16px 40px rgba(0,0,0,.22)}.admin-login input,.admin-editor input,.admin-editor textarea,.admin-editor select{width:100%;background:#071321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font:inherit}.admin-workspace{display:none}.admin-workspace.unlocked{display:flex;flex-direction:column;flex:1;min-height:0}#adminTabContent{flex:1;min-height:0;overflow-y:auto;padding-right:8px;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:rgba(87,184,255,.4) transparent}#adminTabContent::-webkit-scrollbar{width:8px}#adminTabContent::-webkit-scrollbar-thumb{background:rgba(87,184,255,.35);border-radius:99px}.admin-subhead{font:600 1.05rem 'Space Grotesk';margin:20px 0 10px;color:var(--cyan)}.admin-editor{display:grid;gap:13px;background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}.admin-editor label{display:grid;gap:6px;color:#c9d8e8;font-size:.88rem}.admin-editor textarea{min-height:96px;resize:vertical;line-height:1.5}.admin-records{display:grid;gap:11px;margin-top:16px}.admin-record{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#09192a}.admin-record > div:first-child{min-width:0;flex:1}.admin-record strong{display:block;font-size:.96rem;line-height:1.4;word-break:break-word}.admin-record small{display:block;color:var(--muted);margin-top:5px;white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word;line-height:1.55;font-size:.87rem}.admin-record-actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}.admin-record-actions button{border:1px solid var(--line);background:#142b43;color:var(--text);padding:7px 11px;border-radius:8px;cursor:pointer;font-size:.83rem}.admin-record-actions button:hover{border-color:rgba(87,184,255,.55)}.admin-preview{max-width:100%;max-height:140px;object-fit:cover;border-radius:9px;display:none}.managed-grid{margin-top:22px}.managed-grid:empty{display:none;margin-top:0}.managed-card img{width:100%;height:145px;object-fit:cover;border-radius:11px;margin-bottom:12px}.managed-card .managed-link{color:var(--cyan);font-size:.88rem;font-weight:700}.admin-danger{border-color:rgba(255,100,100,.35)!important;color:#ffaaaa!important}.timeline-img,.achievement-img{width:100%;max-height:160px;object-fit:cover;border-radius:10px;margin-top:10px}.item-link{display:inline-block;margin-top:9px;color:var(--cyan);font-size:.86rem;font-weight:700}.admin-backup-bar{display:flex;gap:10px;flex-wrap:wrap;padding:16px;border:1px dashed var(--line);border-radius:12px;margin-top:14px;background:rgba(255,255,255,.02)}.empty-note{color:var(--muted);font-size:.93rem;padding:18px 20px;border:1px dashed var(--line);border-radius:14px;background:rgba(255,255,255,.015)}
+    @media(max-width:720px){.admin-panel{width:100%;height:96vh;max-height:96vh;padding:16px;border-radius:14px}.admin-row{grid-template-columns:1fr}.admin-record{flex-direction:column;align-items:flex-start}}
 
-
-    .admin-login{display:grid;gap:12px;margin:14px 0 20px}.admin-login input,.admin-editor input,.admin-editor textarea,.admin-editor select{width:100%;background:#071321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}.admin-workspace{display:none}.admin-workspace.unlocked{display:block}.admin-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.admin-toolbar select{max-width:240px}.admin-editor{display:grid;gap:12px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:16px}.admin-editor label{display:grid;gap:6px;color:#c9d8e8;font-size:.86rem}.admin-editor textarea{min-height:80px;resize:vertical}.admin-records{display:grid;gap:9px;margin-top:15px}.admin-record{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#09192a}.admin-record small{display:block;color:var(--muted)}.admin-record-actions{display:flex;gap:7px;flex-shrink:0}.admin-record-actions button{border:1px solid var(--line);background:#142b43;color:var(--text);padding:7px 10px;border-radius:8px;cursor:pointer}.admin-preview{max-width:100%;max-height:110px;object-fit:cover;border-radius:9px;display:none}.managed-grid{margin-top:22px}.managed-card img{width:100%;height:145px;object-fit:cover;border-radius:11px;margin-bottom:12px}.managed-card .managed-link{color:var(--cyan);font-size:.88rem;font-weight:700}.admin-danger{border-color:rgba(255,100,100,.35)!important;color:#ffaaaa!important}
-
-    @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto;padding:75px 0}.hero-card{max-width:520px}.cards{grid-template-columns:repeat(2,1fr)}.skills-grid{grid-template-columns:repeat(2,1fr)}.achievement-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:620px){.container{width:min(100% - 30px,var(--max))}nav{height:66px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#09192a;padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px}.nav-links.open{display:flex}.hero{padding:60px 0}.hero-card{padding:22px}.section-head{display:block}.section-head p{margin-top:13px}.about-grid,.cards,.skills-grid,.achievement-grid{grid-template-columns:1fr}.timeline-item{grid-template-columns:1fr;gap:8px}.contact-box{display:block;padding:25px}.contact-box .btn{margin-top:20px}section{padding:62px 0}}
+    @media(max-width:960px){.menu-btn{display:block}.nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:#09192a;padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px}.nav-links.open{display:flex}#projects .cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:auto;padding:75px 0}.hero-card{max-width:520px}.cards{grid-template-columns:repeat(2,1fr)}.skills-grid{grid-template-columns:repeat(2,1fr)}.achievement-grid{grid-template-columns:repeat(2,1fr)}.achievement-grid.single{grid-template-columns:1fr}}
+    @media(max-width:620px){.container{width:min(100% - 30px,var(--max))}nav{height:66px}.nav-links{top:66px}.hero{padding:60px 0}.hero-card{padding:22px}.section-head{display:block}.section-head p{margin-top:13px}.about-grid,.cards,#projects .cards,.skills-grid,.achievement-grid{grid-template-columns:1fr}.timeline-item{grid-template-columns:1fr;gap:8px}.contact-box{display:block;padding:25px}.contact-box .actions{margin-top:20px}section{padding:62px 0}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -69,7 +70,7 @@
       <a class="brand" href="#home">PPAS<span>.</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Portfolio</a><a href="#research">Research</a><a href="#knowledge-sharing">Knowledge sharing</a><a href="#leadership">Experience</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#education">Education</a><a href="#achievements">Achievements</a><a href="#projects">Selected work</a><a href="#leadership">Experience</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
       </div>
     </nav>
   </div>
@@ -125,18 +126,34 @@
           <article class="timeline-item reveal"><time>2023</time><div><h3>G.C.E. Advanced Level Examination — Dhammissara National School, Nattandiya</h3><p>Engineering Technology: B · Science for Technology: B · Information &amp; Communication Technology: B</p></div></article>
           <article class="timeline-item reveal"><time>2020</time><div><h3>G.C.E. Ordinary Level Examination — St. Mary’s National College, Chilaw</h3><p>5 A's (Catholic, Sinhala, Science, Geography, ICT) · 2 B's (Mathematics, History) · 2 C's (English, Art)</p></div></article>
         </div>
-      </div>
         <div class="cards managed-grid" id="managed-education"></div>
+      </div>
     </section>
 
-    <section id="skills">
+    <section id="achievements">
       <div class="container">
-        <div class="section-head"><div><div class="kicker">03 / Skills</div><h2>Technical toolkit</h2></div><p>Technical and core competencies developed through university coursework, certifications, and practical experience.</p></div>
-        <div class="skills-grid">
-          <div class="skill-box reveal"><h3>Programming &amp; AI</h3><ul><li>C++ &amp; Python</li><li>Web Design &amp; Development (HTML, CSS, JS)</li><li>SQL / SQLite</li><li>Prompt Engineering</li></ul></div>
-          <div class="skill-box reveal"><h3>Engineering &amp; Tech</h3><ul><li>Basic electronics &amp; Arduino</li><li>Sensor concepts &amp; engineering design</li><li>Data management &amp; technical support</li><li>Computer literacy</li></ul></div>
-          <div class="skill-box reveal"><h3>Software &amp; Tools</h3><ul><li>Git &amp; GitHub</li><li>AutoCAD</li><li>Figma</li><li>Visual Studio Code</li></ul></div>
-          <div class="skill-box reveal"><h3>Core &amp; Academic</h3><ul><li>Problem solving &amp; adaptability</li><li>Leadership, teamwork &amp; communication</li><li>Financial &amp; HR management</li><li>Laboratory reporting &amp; analysis</li></ul></div>
+        <div class="section-head"><div><div class="kicker">03 / Achievements</div><h2>Qualifications &amp; achievements</h2></div><p>Professional certifications, diplomas, and notable academic and event recognitions.</p></div>
+        <div class="achievement-group">
+          <h3 class="achievement-group-title">Professional Certifications</h3>
+          <div class="achievement-grid">
+            <article class="achievement reveal"><strong>Web Design for Beginners (2024)</strong><p>Certificate course completed at the University of Moratuwa, Sri Lanka.</p></article>
+            <article class="achievement reveal"><strong>Basics of Prompt Engineering (2024)</strong><p>Certificate course completed via Alison, Global Learning Platform.</p></article>
+            <article class="achievement reveal"><strong>Emotional Intelligence &amp; NLP</strong><p>Completed Advanced Certificate Program in Emotional Intelligence; engaged in Foundation Certificate in Neuro-Linguistic Programming.</p></article>
+          </div>
+        </div>
+        <div class="achievement-group">
+          <h3 class="achievement-group-title">Diplomas</h3>
+          <div class="achievement-grid single">
+            <article class="achievement reveal"><strong>Diploma in Computer Science (2021)</strong><p>Technical Careerist Association, Sri Lanka.</p></article>
+          </div>
+        </div>
+        <div class="achievement-group">
+          <h3 class="achievement-group-title">Academic &amp; Event Recognitions</h3>
+          <div class="achievement-grid">
+            <article class="achievement reveal"><strong>Stardust Sanctuary 2024 (2023/2024)</strong><p>Presenter at Stardust Sanctuary 2024, organized by SEDS Sri Lanka.</p></article>
+            <article class="achievement reveal"><strong>Arduino Challenge Camp</strong><p>Second-place achievement. Add organiser, year, and certificate link when available.</p></article>
+            <article class="achievement reveal"><strong>WAYA INNOFEST</strong><p>Participation / recognition. Add exact award or role when available.</p></article>
+          </div>
         </div>
       </div>
     </section>
@@ -154,51 +171,44 @@
           <article class="card reveal"><div class="card-icon">🌐</div><h3>Personal Portfolio Website</h3><p>A responsive personal website to present academic interests, project work, skills and contact information.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
           <article class="card reveal"><div class="card-icon">🎮</div><h3>Unity 3D Game Development</h3><p>Exploring the structure of a third-person 3D game project, including player controls, scenes and gameplay systems.</p><div class="tags"><span class="tag">Unity 6</span><span class="tag">C#</span><span class="tag">Game development</span></div></article>
         </div>
-      </div>
         <div class="cards managed-grid" id="managed-portfolio"></div>
-    </section>
-
-    <section id="achievements">
-      <div class="container">
-        <div class="section-head"><div><div class="kicker">05 / Achievements</div><h2>Qualifications &amp; achievements</h2></div><p>Professional certifications, diplomas, and notable academic and event recognitions.</p></div>
-        <div class="achievement-grid">
-          <article class="achievement reveal"><strong>Diploma in Computer Science (2021)</strong><p>Technical Careerist Association, Sri Lanka.</p></article>
-          <article class="achievement reveal"><strong>Web Design for Beginners (2024)</strong><p>Certificate course completed at the University of Moratuwa, Sri Lanka.</p></article>
-          <article class="achievement reveal"><strong>Basics of Prompt Engineering (2024)</strong><p>Certificate course completed via Alison, Global Learning Platform.</p></article>
-          <article class="achievement reveal"><strong>Stardust Sanctuary 2024 (2023/2024)</strong><p>Presenter at Stardust Sanctuary 2024, organized by SEDS Sri Lanka.</p></article>
-          <article class="achievement reveal"><strong>Emotional Intelligence &amp; NLP</strong><p>Completed Advanced Certificate Program in Emotional Intelligence; engaged in Foundation Certificate in Neuro-Linguistic Programming.</p></article>
-          <article class="achievement reveal"><strong>Arduino Challenge Camp</strong><p>Second-place achievement. Add organiser, year, and certificate link when available.</p></article>
-          <article class="achievement reveal"><strong>WAYA INNOFEST</strong><p>Participation / recognition. Add exact award or role when available.</p></article>
-        </div>
       </div>
     </section>
 
     <section id="leadership">
       <div class="container">
-        <div class="section-head"><div><div class="kicker">06 / Experience &amp; activities</div><h2>Experience &amp; leadership</h2></div><p>Work experience, student leadership, and extracurricular involvement.</p></div>
+        <div class="section-head"><div><div class="kicker">05 / Experience &amp; activities</div><h2>Experience &amp; leadership</h2></div><p>Work experience, student leadership, and extracurricular involvement.</p></div>
         <div class="timeline">
           <article class="timeline-item reveal"><time>Jun – Jul 2024</time><div><h3>Office Manager / Director — Lanka Filling Station</h3><p>Kakkapalliya, Chilaw, Sri Lanka. Handled financial management, data management, human resource management, and technical support.</p></div></article>
           <article class="timeline-item reveal"><time>Ongoing (1 year)</time><div><h3>Human Capacity Building Program</h3><p>Completed the Advanced Certificate Program in Emotional Intelligence and engaged in the Foundation Certificate in Neuro-Linguistic Programming.</p></div></article>
           <article class="timeline-item reveal"><time>2023 / 2024</time><div><h3>Presenter — Stardust Sanctuary 2024</h3><p>Presented at Stardust Sanctuary 2024, organized by SEDS Sri Lanka.</p></div></article>
           <article class="timeline-item reveal"><time>School</time><div><h3>Senior Prefect &amp; School Parliament Member</h3><p>Served as a Senior Prefect and an active member of the school parliament.</p></div></article>
         </div>
-      </div>
         <div class="cards managed-grid" id="managed-experience"></div>
+      </div>
     </section>
-
 
     <section id="research">
-      <div class="container"><div class="section-head"><div><div class="kicker">Research</div><h2>Research</h2></div><p>Research interests, investigations and academic findings.</p></div><div class="cards managed-grid" id="managed-research"></div></div>
+      <div class="container"><div class="section-head"><div><div class="kicker">06 / Research</div><h2>Research</h2></div><p>Research interests, investigations and academic findings.</p></div><div class="cards managed-grid" id="managed-research"></div></div>
     </section>
-    <section id="knowledge-sharing">
-      <div class="container"><div class="section-head"><div><div class="kicker">Knowledge sharing</div><h2>Knowledge sharing</h2></div><p>Articles, presentations, tutorials and resources shared with others.</p></div><div class="cards managed-grid" id="managed-knowledge"></div></div>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">07 / Skills</div><h2>Technical toolkit</h2></div><p>Technical and core competencies developed through university coursework, certifications, and practical experience.</p></div>
+        <div class="skills-grid">
+          <div class="skill-box reveal"><h3>Programming &amp; AI</h3><ul><li>C++ &amp; Python</li><li>Web Design &amp; Development (HTML, CSS, JS)</li><li>SQL / SQLite</li><li>Prompt Engineering</li></ul></div>
+          <div class="skill-box reveal"><h3>Engineering &amp; Tech</h3><ul><li>Basic electronics &amp; Arduino</li><li>Sensor concepts &amp; engineering design</li><li>Data management &amp; technical support</li><li>Computer literacy</li></ul></div>
+          <div class="skill-box reveal"><h3>Software &amp; Tools</h3><ul><li>Git &amp; GitHub</li><li>AutoCAD</li><li>Figma</li><li>Visual Studio Code</li></ul></div>
+          <div class="skill-box reveal"><h3>Core &amp; Academic</h3><ul><li>Problem solving &amp; adaptability</li><li>Leadership, teamwork &amp; communication</li><li>Financial &amp; HR management</li><li>Laboratory reporting &amp; analysis</li></ul></div>
+        </div>
+      </div>
     </section>
 
     <section id="contact">
       <div class="container">
         <div class="contact-box reveal">
-          <div><div class="kicker">07 / Contact</div><h2>Let's connect.</h2><p>For academic collaboration, project discussions or professional networking.</p></div>
-          <div class="actions" style="margin:0">
+          <div><div class="kicker">08 / Contact</div><h2>Let's connect.</h2><p>For academic collaboration, project discussions or professional networking.</p></div>
+          <div class="actions">
             <a class="btn primary" href="mailto:rashmika.ppas@gmail.com">Email me ↗</a>
             <a class="btn" href="https://github.com/ppas-rashmika" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <!-- Add your real LinkedIn profile URL here. -->
@@ -213,87 +223,685 @@
   <div class="admin-overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <div class="admin-panel">
       <div class="admin-head"><h2 id="adminTitle">Portfolio Admin Panel</h2><button class="admin-close" id="adminClose" type="button" aria-label="Close admin panel">✕</button></div>
-      <p class="admin-help">Open with Ctrl + E. Enter the admin passcode to manage portfolio content.</p>
+      <p class="admin-help">Open with Ctrl + E. Edit, add, reorder, or delete any section data on your website. Changes save automatically in this browser.</p>
       <form class="admin-login" id="adminLogin"><label>Admin passcode<input id="adminPasscode" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Unlock Admin Panel</button><div class="admin-status" id="loginStatus" role="status"></div></form>
       <div class="admin-workspace" id="adminWorkspace">
-        <form class="admin-form" id="adminForm">
-          <label>Hero name <input id="adminName" type="text" maxlength="100"></label>
-          <label>Introduction <textarea id="adminIntro" maxlength="500"></textarea></label>
-          <label>Profile picture URL (optional) <input id="adminAvatarUrl" type="url" placeholder="https://..."></label>
-          <label>Or upload profile picture <input id="adminAvatarFile" type="file" accept="image/*"></label>
-          <img class="admin-preview" id="adminAvatarPreview" alt="Profile picture preview">
-          <label>Public email address <input id="adminEmail" type="email" placeholder="you@example.com"></label>
-          <label>GitHub profile URL <input id="adminGithub" type="url" placeholder="https://github.com/username"></label>
-          <label>LinkedIn profile URL <input id="adminLinkedin" type="url" placeholder="https://www.linkedin.com/in/username/"></label>
-          <div class="admin-actions"><button class="btn primary" type="submit">Save profile</button><button class="btn" type="button" id="removeAvatar">Remove picture</button></div>
-          <div class="admin-status" id="adminStatus" role="status" aria-live="polite"></div>
-        </form>
-        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
-        <h3 style="font-size:1.15rem">Manage content</h3>
-        <p class="admin-help">Add, edit or remove entries in Education, Research, Portfolio, Knowledge sharing and Experience. Each entry can include a link and an image.</p>
-        <div class="admin-toolbar"><label style="display:grid;gap:6px;flex:1;min-width:180px">Content category<select id="contentCategory"><option value="education">Education</option><option value="research">Research</option><option value="portfolio">Portfolio</option><option value="knowledge">Knowledge sharing</option><option value="experience">Experience</option></select></label><button class="btn" type="button" id="newEntry">＋ Add new</button></div>
-        <form class="admin-editor" id="contentEditor">
-          <input type="hidden" id="entryId">
-          <label>Title <input id="entryTitle" maxlength="120" required></label>
-          <label>Description <textarea id="entryDescription" maxlength="1200" required></textarea></label>
-          <label>Link URL (optional) <input id="entryLink" type="url" placeholder="https://..."></label>
-          <label>Image URL (optional) <input id="entryImageUrl" type="url" placeholder="https://..."></label>
-          <label>Or upload an image <input id="entryImageFile" type="file" accept="image/*"></label>
-          <img class="admin-preview" id="entryImagePreview" alt="Selected image preview">
-          <div class="admin-actions"><button class="btn primary" type="submit">Save entry</button><button class="btn" type="button" id="clearEntry">Clear form</button></div>
-          <div class="admin-status" id="contentStatus" role="status" aria-live="polite"></div>
-        </form>
-        <div class="admin-records" id="adminRecords"></div>
-        <div class="admin-actions"><button class="btn admin-danger" type="button" id="clearAllContent">Remove all managed content</button></div>
+        <div class="admin-tabs" id="adminTabs">
+          <button type="button" class="admin-tab active" data-tab="profile">Hero &amp; Profile</button>
+          <button type="button" class="admin-tab" data-tab="about">About</button>
+          <button type="button" class="admin-tab" data-tab="education">Education</button>
+          <button type="button" class="admin-tab" data-tab="achievements">Achievements</button>
+          <button type="button" class="admin-tab" data-tab="projects">Selected work</button>
+          <button type="button" class="admin-tab" data-tab="experience">Experience</button>
+          <button type="button" class="admin-tab" data-tab="research">Research</button>
+          <button type="button" class="admin-tab" data-tab="skills">Skills</button>
+          <button type="button" class="admin-tab" data-tab="contact">Contact &amp; Backup</button>
+        </div>
+        <div id="adminTabContent"></div>
+        <div class="admin-status" id="adminStatus" role="status" aria-live="polite"></div>
       </div>
     </div>
   </div>
 
-  <footer><div class="container footer-inner"><span>© <span id="year"></span> P.P.A.S. Rashmika. All rights reserved.</span></div></footer>
+  <footer><div class="container footer-inner"><span id="footerText">© <span id="year"></span> P.P.A.S. Rashmika. All rights reserved.</span></div></footer>
   <script>
-
-    // Ctrl+E admin panel. Browser-only storage: a static GitHub Pages site cannot protect a client-side passcode.
+    // Ctrl+E Admin Panel — Browser-only storage (a static site cannot secure a client-side passcode).
     const ADMIN_PASSCODE = '$achintha2004';
-    const adminOverlay=document.getElementById('adminOverlay');
-    const adminStatus=document.getElementById('adminStatus');
-    const defaults={name:'P.P.A.S. Rashmika.',intro:'Dynamic and technically adept Engineering Technology undergraduate at Wayamba University of Sri Lanka, specializing in Material and Nano Science Technology and ICT. Passionate about applying my skills where growth and technology go hand in hand.',avatar:'',email:'rashmika.ppas@gmail.com',github:'https://github.com/ppas-rashmika',linkedin:'https://www.linkedin.com/'};
-    const categories={education:'managed-education',research:'managed-research',portfolio:'managed-portfolio',knowledge:'managed-knowledge',experience:'managed-experience'};
-    let content=loadContent(); let selectedImage=''; let selectedAvatar='';
-    function loadContent(){try{return JSON.parse(localStorage.getItem('ppasPortfolioContent')||'{"education":[],"research":[],"portfolio":[],"knowledge":[],"experience":[]}')}catch(e){return {education:[],research:[],portfolio:[],knowledge:[],experience:[]}}}
-    function saveContent(){try{localStorage.setItem('ppasPortfolioContent',JSON.stringify(content));return true}catch(e){document.getElementById('contentStatus').textContent='Storage limit reached. Try a smaller image or use an image URL.';return false}}
-    function escapeAdminText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-    function applySettings(data){const heading=document.querySelector('.hero h1');if(heading)heading.innerHTML="Hi, I'm<br><span>"+escapeAdminText(data.name)+"</span>";const intro=document.querySelector('.hero > div > p');if(intro)intro.textContent=data.intro;const monogram=document.getElementById('profileMonogram');if(monogram){if(data.avatar){monogram.innerHTML=`<img src="${escapeAdminText(data.avatar)}" alt="${escapeAdminText(data.name)}">`;monogram.setAttribute('aria-label',data.name+' profile picture')}else{monogram.textContent='PPAS';monogram.setAttribute('aria-label','PPAS initials')}};const emailLink=document.querySelector('a[href^="mailto:"]');if(emailLink){emailLink.href=data.email?'mailto:'+data.email:'#contact';emailLink.textContent=data.email?'Email me ↗':'Add email in Admin ↗'};const gh=[...document.querySelectorAll('#contact a')].find(a=>a.textContent.includes('GitHub'));if(gh&&data.github)gh.href=data.github;const li=[...document.querySelectorAll('#contact a')].find(a=>a.textContent.includes('LinkedIn'));if(li&&data.linkedin)li.href=data.linkedin;}
-    function openAdmin(){adminOverlay.classList.add('open');document.getElementById('adminPasscode').value='';document.getElementById('loginStatus').textContent='';document.getElementById('adminLogin').style.display='grid';document.getElementById('adminWorkspace').classList.remove('unlocked');document.getElementById('adminPasscode').focus()}
-    function closeAdmin(){adminOverlay.classList.remove('open')}
-    document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='e'){e.preventDefault();adminOverlay.classList.contains('open')?closeAdmin():openAdmin()}if(e.key==='Escape'&&adminOverlay.classList.contains('open'))closeAdmin()});
-    document.getElementById('adminClose').addEventListener('click',closeAdmin);adminOverlay.addEventListener('click',e=>{if(e.target===adminOverlay)closeAdmin()});
-    document.getElementById('adminLogin').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('adminPasscode').value===ADMIN_PASSCODE){document.getElementById('adminLogin').style.display='none';document.getElementById('adminWorkspace').classList.add('unlocked');document.getElementById('loginStatus').textContent='';loadProfile();renderAdminRecords();}else{document.getElementById('loginStatus').textContent='Incorrect passcode.';}});
-    function loadProfile(){let data={...defaults};try{data={...data,...JSON.parse(localStorage.getItem('ppasPortfolioSettings')||'{}')}}catch(e){};document.getElementById('adminName').value=data.name;document.getElementById('adminIntro').value=data.intro;document.getElementById('adminAvatarUrl').value=data.avatar&&data.avatar.startsWith('data:')?'':(data.avatar||'');selectedAvatar=data.avatar&&data.avatar.startsWith('data:')?data.avatar:'';const ap=document.getElementById('adminAvatarPreview');ap.src=data.avatar||'';ap.style.display=data.avatar?'block':'none';document.getElementById('adminAvatarFile').value='';document.getElementById('adminEmail').value=data.email;document.getElementById('adminGithub').value=data.github;document.getElementById('adminLinkedin').value=data.linkedin;}
-    document.getElementById('adminAvatarFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(file.size>900*1024){adminStatus.textContent='Please choose an image under 900 KB, or use an image URL.';e.target.value='';return}const reader=new FileReader();reader.onload=()=>{selectedAvatar=reader.result;const ap=document.getElementById('adminAvatarPreview');ap.src=selectedAvatar;ap.style.display='block';adminStatus.textContent=''};reader.readAsDataURL(file)});
-    document.getElementById('adminAvatarUrl').addEventListener('input',e=>{const url=e.target.value.trim();if(url){selectedAvatar='';document.getElementById('adminAvatarFile').value='';const ap=document.getElementById('adminAvatarPreview');ap.src=url;ap.style.display='block'}else if(!selectedAvatar){document.getElementById('adminAvatarPreview').style.display='none'}});
-    document.getElementById('removeAvatar').addEventListener('click',()=>{selectedAvatar='';document.getElementById('adminAvatarUrl').value='';document.getElementById('adminAvatarFile').value='';document.getElementById('adminAvatarPreview').style.display='none';adminStatus.textContent='Profile picture cleared. Click Save profile to apply.'});
-    document.getElementById('adminForm').addEventListener('submit',e=>{e.preventDefault();const avatarUrl=document.getElementById('adminAvatarUrl').value.trim();const data={name:document.getElementById('adminName').value.trim()||defaults.name,intro:document.getElementById('adminIntro').value.trim()||defaults.intro,avatar:selectedAvatar||avatarUrl,email:document.getElementById('adminEmail').value.trim(),github:document.getElementById('adminGithub').value.trim(),linkedin:document.getElementById('adminLinkedin').value.trim()};try{localStorage.setItem('ppasPortfolioSettings',JSON.stringify(data));applySettings(data);adminStatus.textContent='Profile saved in this browser.'}catch(err){adminStatus.textContent='Storage limit reached. Try a smaller image or use an image URL.'}});
-    function renderManaged(){Object.entries(categories).forEach(([key,id])=>{const root=document.getElementById(id);if(!root)return;root.innerHTML=(content[key]||[]).map(item=>`<article class="card managed-card reveal visible">${item.image?`<img src="${item.image}" alt="${escapeAdminText(item.title)}">`:''}<h3>${escapeAdminText(item.title)}</h3><p>${escapeAdminText(item.description)}</p>${item.link?`<a class="managed-link" href="${escapeAdminText(item.link)}" target="_blank" rel="noopener noreferrer">Open resource ↗</a>`:''}</article>`).join('');});}
-    function renderAdminRecords(){const key=document.getElementById('contentCategory').value;const root=document.getElementById('adminRecords');root.innerHTML=(content[key]||[]).map(item=>`<div class="admin-record"><div><strong>${escapeAdminText(item.title)}</strong><small>${escapeAdminText(item.description.slice(0,90))}</small></div><div class="admin-record-actions"><button type="button" data-edit="${item.id}">Edit</button><button type="button" class="admin-danger" data-delete="${item.id}">Remove</button></div></div>`).join('')||'<p class="admin-help">No entries yet. Select Add new to create one.</p>';}
-    function clearEntry(){document.getElementById('contentEditor').reset();document.getElementById('entryId').value='';selectedImage='';document.getElementById('entryImagePreview').style.display='none';document.getElementById('contentStatus').textContent=''}
-    document.getElementById('contentCategory').addEventListener('change',renderAdminRecords);document.getElementById('newEntry').addEventListener('click',clearEntry);document.getElementById('clearEntry').addEventListener('click',clearEntry);
-    document.getElementById('adminRecords').addEventListener('click',e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete,key=document.getElementById('contentCategory').value;if(edit){const item=content[key].find(x=>x.id===edit);if(!item)return;document.getElementById('entryId').value=item.id;document.getElementById('entryTitle').value=item.title;document.getElementById('entryDescription').value=item.description;document.getElementById('entryLink').value=item.link||'';document.getElementById('entryImageUrl').value=item.image&&item.image.startsWith('data:')?'':(item.image||'');selectedImage=item.image&&item.image.startsWith('data:')?item.image:'';const preview=document.getElementById('entryImagePreview');preview.src=item.image||'';preview.style.display=item.image?'block':'none';}if(del&&confirm('Remove this entry?')){content[key]=content[key].filter(x=>x.id!==del);if(saveContent()){renderAdminRecords();renderManaged();}}});
-    document.getElementById('entryImageFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(file.size>900*1024){document.getElementById('contentStatus').textContent='Please choose an image under 900 KB, or use an image URL.';e.target.value='';return}const reader=new FileReader();reader.onload=()=>{selectedImage=reader.result;const preview=document.getElementById('entryImagePreview');preview.src=selectedImage;preview.style.display='block'};reader.readAsDataURL(file)});
-    document.getElementById('contentEditor').addEventListener('submit',e=>{e.preventDefault();const key=document.getElementById('contentCategory').value;const id=document.getElementById('entryId').value||('entry-'+Date.now());const old=(content[key]||[]).find(x=>x.id===id);const url=document.getElementById('entryImageUrl').value.trim();const item={id,title:document.getElementById('entryTitle').value.trim(),description:document.getElementById('entryDescription').value.trim(),link:document.getElementById('entryLink').value.trim(),image:selectedImage||url||(old&&old.image)||''};content[key]=content[key]||[];const index=content[key].findIndex(x=>x.id===id);if(index>=0)content[key][index]=item;else content[key].push(item);if(saveContent()){renderAdminRecords();renderManaged();clearEntry();document.getElementById('contentStatus').textContent='Entry saved.'}});
-    document.getElementById('clearAllContent').addEventListener('click',()=>{if(confirm('Remove every admin-managed entry in all five categories?')){content={education:[],research:[],portfolio:[],knowledge:[],experience:[]};saveContent();renderAdminRecords();renderManaged();clearEntry()}});
-    try{const saved=JSON.parse(localStorage.getItem('ppasPortfolioSettings')||'null');if(saved)applySettings({...defaults,...saved})}catch(e){};renderManaged();
+    const STORAGE_KEY = 'ppasPortfolioDataV2';
 
-    const menuBtn=document.getElementById('menuBtn');
-    const navLinks=document.getElementById('navLinks');
-    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰';});
-    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
-    document.getElementById('year').textContent=new Date().getFullYear();
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-    const sections=[...document.querySelectorAll('main section[id]')];
-    const links=[...document.querySelectorAll('.nav-links a')];
-    const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});
-    sections.forEach(section=>activeObserver.observe(section));
+    const DEFAULT_DATA = {
+      profile: {
+        eyebrow: 'Engineering · Technology · Innovation',
+        name: 'P.P.A.S. Rashmika.',
+        intro: 'Dynamic and technically adept Engineering Technology undergraduate at Wayamba University of Sri Lanka, specializing in Material and Nano Science Technology and ICT. Passionate about applying my skills where growth and technology go hand in hand.',
+        monogram: 'PPAS',
+        avatar: '',
+        cardTitle: 'Curious mind. Practical builder.',
+        cardDesc: 'I enjoy learning how technology works and applying that knowledge through academic projects, prototypes and continuous skill development.',
+        stat1Val: 'Engineering',
+        stat1Label: 'Academic focus',
+        stat2Val: 'Technology',
+        stat2Label: 'Areas of interest',
+        cvUrl: '249152-PPAS%20RASHMIKA%20CV.pdf',
+        footerName: 'P.P.A.S. Rashmika. All rights reserved.'
+      },
+      about: {
+        subtitle: 'Learning through coursework, experimentation and building useful things.',
+        paragraphs: [
+          { id: 'ab-p1', text: 'I am Peththa Peruma Arachchige Sachintha Rashmika, an undergraduate in the Faculty of Technology at Wayamba University of Sri Lanka reading for a BET (Hons) in Material and Nano Science Technology. My academic interests span nanoscience, electronics, embedded systems, ICT, and engineering design.' },
+          { id: 'ab-p2', text: 'I value practical learning: understanding theory, conducting hands-on lab experiments, analyzing data, and building useful solutions. Alongside academics, I bring experience in management, technical support, teamwork, and communicating technical ideas clearly.' }
+        ],
+        infoRows: [
+          { id: 'ab-r1', label: 'Full name', value: 'Peththa Peruma Arachchige Sachintha Rashmika' },
+          { id: 'ab-r2', label: 'University', value: 'Wayamba University of Sri Lanka' },
+          { id: 'ab-r3', label: 'Faculty', value: 'Faculty of Technology' },
+          { id: 'ab-r4', label: 'Degree', value: 'BET (Hons) in Material & Nano Science Technology' },
+          { id: 'ab-r5', label: 'Interests', value: 'Nanoscience · Electronics · ICT' },
+          { id: 'ab-r6', label: 'Based in', value: 'Chilaw, Sri Lanka' }
+        ]
+      },
+      education: {
+        subtitle: 'Academic background and ongoing learning.',
+        items: [
+          { id: 'edu-1', time: 'Undergraduate', title: 'BET (Hons) in Material and Nano Science Technology', description: 'Wayamba University of Sri Lanka — Faculty of Technology. Reading for a degree in Engineering Technology.', link: '', image: '' },
+          { id: 'edu-2', time: '2023', title: 'G.C.E. Advanced Level Examination — Dhammissara National School, Nattandiya', description: 'Engineering Technology: B · Science for Technology: B · Information & Communication Technology: B', link: '', image: '' },
+          { id: 'edu-3', time: '2020', title: 'G.C.E. Ordinary Level Examination — St. Mary’s National College, Chilaw', description: "5 A's (Catholic, Sinhala, Science, Geography, ICT) · 2 B's (Mathematics, History) · 2 C's (English, Art)", link: '', image: '' }
+        ]
+      },
+      achievements: {
+        subtitle: 'Professional certifications, diplomas, and notable academic and event recognitions.',
+        items: [
+          { id: 'ach-1', group: 'Professional Certifications', title: 'Web Design for Beginners (2024)', description: 'Certificate course completed at the University of Moratuwa, Sri Lanka.', link: '', image: '' },
+          { id: 'ach-2', group: 'Professional Certifications', title: 'Basics of Prompt Engineering (2024)', description: 'Certificate course completed via Alison, Global Learning Platform.', link: '', image: '' },
+          { id: 'ach-3', group: 'Professional Certifications', title: 'Emotional Intelligence & NLP', description: 'Completed Advanced Certificate Program in Emotional Intelligence; engaged in Foundation Certificate in Neuro-Linguistic Programming.', link: '', image: '' },
+          { id: 'ach-4', group: 'Diplomas', title: 'Diploma in Computer Science (2021)', description: 'Technical Careerist Association, Sri Lanka.', link: '', image: '' },
+          { id: 'ach-5', group: 'Academic & Event Recognitions', title: 'Stardust Sanctuary 2024 (2023/2024)', description: 'Presenter at Stardust Sanctuary 2024, organized by SEDS Sri Lanka.', link: '', image: '' },
+          { id: 'ach-6', group: 'Academic & Event Recognitions', title: 'Arduino Challenge Camp', description: 'Second-place achievement. Add organiser, year, and certificate link when available.', link: '', image: '' },
+          { id: 'ach-7', group: 'Academic & Event Recognitions', title: 'WAYA INNOFEST', description: 'Participation / recognition. Add exact award or role when available.', link: '', image: '' }
+        ]
+      },
+      projects: {
+        subtitle: 'Hands-on engineering laboratory work, coursework, and practical technical projects.',
+        items: [
+          { id: 'prj-1', icon: '🔬', title: 'Engineering Technology Laboratory Work', description: 'Wayamba University of Sri Lanka — Conducted hands-on laboratory experiments in applied sciences and engineering technology, analyzed experimental data, and drafted detailed technical reports.', tags: 'Lab experiments, Data analysis, Technical reports', link: '', image: '' },
+          { id: 'prj-2', icon: '🤖', title: 'Web / App Development & AI Integration', description: 'Independent coursework building foundational web interfaces learned via the University of Moratuwa and using prompt engineering to optimize AI-driven tasks and problem-solving.', tags: 'Web design, Prompt engineering, AI integration', link: '', image: '' },
+          { id: 'prj-3', icon: '☀️', title: 'Photon Car — Solar-Powered Model', description: 'An academic prototype concept using small solar panels and a DC motor, with a lightweight vehicle body and a documented design process.', tags: 'Solar energy, Electronics, CAD', link: '', image: '' },
+          { id: 'prj-4', icon: '💻', title: 'Workshop Allocation System', description: 'A C++ object-oriented programming project using SQLite to store and manage workshop allocation information.', tags: 'C++, OOP, SQLite', link: '', image: '' },
+          { id: 'prj-5', icon: '🎙️', title: 'Desktop Voice Assistant', description: 'A Python Tkinter desktop assistant concept with speech recognition and shortcuts for common desktop applications.', tags: 'Python, Tkinter, Speech recognition', link: '', image: '' },
+          { id: 'prj-6', icon: '🧪', title: 'Nanoscience & Sensor Studies', description: 'Learning and coursework around nanoscale materials, biosensors, microfluidics and electronic sensing concepts.', tags: 'Nanoscience, Sensors, Research', link: '', image: '' },
+          { id: 'prj-7', icon: '🌐', title: 'Personal Portfolio Website', description: 'A responsive personal website to present academic interests, project work, skills and contact information.', tags: 'HTML, CSS, JavaScript', link: '', image: '' },
+          { id: 'prj-8', icon: '🎮', title: 'Unity 3D Game Development', description: 'Exploring the structure of a third-person 3D game project, including player controls, scenes and gameplay systems.', tags: 'Unity 6, C#, Game development', link: '', image: '' }
+        ]
+      },
+      experience: {
+        subtitle: 'Work experience, student leadership, and extracurricular involvement.',
+        items: [
+          { id: 'exp-1', time: 'Jun – Jul 2024', title: 'Office Manager / Director — Lanka Filling Station', description: 'Kakkapalliya, Chilaw, Sri Lanka. Handled financial management, data management, human resource management, and technical support.', link: '', image: '' },
+          { id: 'exp-2', time: 'Ongoing (1 year)', title: 'Human Capacity Building Program', description: 'Completed the Advanced Certificate Program in Emotional Intelligence and engaged in the Foundation Certificate in Neuro-Linguistic Programming.', link: '', image: '' },
+          { id: 'exp-3', time: '2023 / 2024', title: 'Presenter — Stardust Sanctuary 2024', description: 'Presented at Stardust Sanctuary 2024, organized by SEDS Sri Lanka.', link: '', image: '' },
+          { id: 'exp-4', time: 'School', title: 'Senior Prefect & School Parliament Member', description: 'Served as a Senior Prefect and an active member of the school parliament.', link: '', image: '' }
+        ]
+      },
+      research: {
+        subtitle: 'Research interests, investigations and academic findings.',
+        items: []
+      },
+      skills: {
+        subtitle: 'Technical and core competencies developed through university coursework, certifications, and practical experience.',
+        items: [
+          { id: 'sk-1', title: 'Programming & AI', items: 'C++ & Python\nWeb Design & Development (HTML, CSS, JS)\nSQL / SQLite\nPrompt Engineering' },
+          { id: 'sk-2', title: 'Engineering & Tech', items: 'Basic electronics & Arduino\nSensor concepts & engineering design\nData management & technical support\nComputer literacy' },
+          { id: 'sk-3', title: 'Software & Tools', items: 'Git & GitHub\nAutoCAD\nFigma\nVisual Studio Code' },
+          { id: 'sk-4', title: 'Core & Academic', items: 'Problem solving & adaptability\nLeadership, teamwork & communication\nFinancial & HR management\nLaboratory reporting & analysis' }
+        ]
+      },
+      contact: {
+        title: "Let's connect.",
+        subtitle: 'For academic collaboration, project discussions or professional networking.',
+        email: 'rashmika.ppas@gmail.com',
+        phone: '',
+        github: 'https://github.com/ppas-rashmika',
+        linkedin: 'https://www.linkedin.com/'
+      }
+    };
+
+    function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+    function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function uid(prefix) { return prefix + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6); }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return deepClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        const merged = deepClone(DEFAULT_DATA);
+        Object.keys(merged).forEach(k => {
+          if (parsed && parsed[k] && typeof parsed[k] === 'object') {
+            merged[k] = { ...merged[k], ...parsed[k] };
+          }
+        });
+        return merged;
+      } catch (e) {
+        return deepClone(DEFAULT_DATA);
+      }
+    }
+
+    let siteData = loadData();
+    let activeTab = 'profile';
+    let editState = {};
+    let pendingImage = '';
+
+    const adminStatus = document.getElementById('adminStatus');
+    function setStatus(msg) { if (adminStatus) adminStatus.textContent = msg; }
+    function saveData(msg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+        renderSite();
+        if (msg) setStatus(msg);
+        return true;
+      } catch (e) {
+        setStatus('Storage limit reached. Use smaller images (< 900 KB) or image URLs.');
+        return false;
+      }
+    }
+
+    function renderSite() {
+      const p = siteData.profile;
+      const eyebrowEl = document.querySelector('#home .eyebrow');
+      if (eyebrowEl) eyebrowEl.innerHTML = `<span class="dot"></span> ${esc(p.eyebrow)}`;
+      const h1 = document.querySelector('#home h1');
+      if (h1) h1.innerHTML = `Hi, I'm<br><span>${esc(p.name)}</span>`;
+      const heroIntro = document.querySelector('#home > div > p');
+      if (heroIntro) heroIntro.textContent = p.intro;
+      const cvBtn = document.querySelector('#home a[download]');
+      if (cvBtn) { cvBtn.href = p.cvUrl || '#'; cvBtn.style.display = p.cvUrl ? '' : 'none'; }
+      const mono = document.getElementById('profileMonogram');
+      if (mono) {
+        if (p.avatar) { mono.innerHTML = `<img src="${esc(p.avatar)}" alt="${esc(p.name)}">`; mono.setAttribute('aria-label', p.name + ' profile picture'); }
+        else { mono.textContent = p.monogram || 'PPAS'; mono.setAttribute('aria-label', (p.monogram || 'PPAS') + ' initials'); }
+      }
+      const hcTitle = document.querySelector('.hero-card h3'); if (hcTitle) hcTitle.textContent = p.cardTitle;
+      const hcDesc = document.querySelector('.hero-card > p'); if (hcDesc) hcDesc.textContent = p.cardDesc;
+      const stats = document.querySelectorAll('.quick-stats .stat');
+      if (stats[0]) stats[0].innerHTML = `<strong>${esc(p.stat1Val)}</strong><small>${esc(p.stat1Label)}</small>`;
+      if (stats[1]) stats[1].innerHTML = `<strong>${esc(p.stat2Val)}</strong><small>${esc(p.stat2Label)}</small>`;
+
+      const footerText = document.getElementById('footerText');
+      if (footerText) footerText.innerHTML = `© ${new Date().getFullYear()} ${esc(p.footerName)}`;
+
+      // About
+      const aboutSub = document.querySelector('#about .section-head p'); if (aboutSub) aboutSub.textContent = siteData.about.subtitle;
+      const aboutGrid = document.querySelector('#about .about-grid');
+      if (aboutGrid) {
+        const pHtml = (siteData.about.paragraphs || []).map(x => `<p>${esc(x.text)}</p>`).join('') || '<p>No bio added yet.</p>';
+        const rHtml = (siteData.about.infoRows || []).map(x => `<div class="info-row"><span>${esc(x.label)}</span><strong>${esc(x.value)}</strong></div>`).join('') || '<p class="empty-note">No info rows added yet.</p>';
+        aboutGrid.innerHTML = `<div class="panel reveal visible">${pHtml}</div><div class="panel info-list reveal visible">${rHtml}</div>`;
+      }
+
+      // Education
+      const eduSub = document.querySelector('#education .section-head p'); if (eduSub) eduSub.textContent = siteData.education.subtitle;
+      const eduList = document.querySelector('#education .timeline');
+      if (eduList) {
+        eduList.innerHTML = (siteData.education.items || []).map(it =>
+          `<article class="timeline-item reveal visible"><time>${esc(it.time)}</time><div><h3>${esc(it.title)}</h3><p>${esc(it.description)}</p>${it.image ? `<img class="timeline-img" src="${esc(it.image)}" alt="${esc(it.title)}">` : ''}${it.link ? `<a class="item-link" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">View details ↗</a>` : ''}</div></article>`
+        ).join('') || '<div class="empty-note">No education entries yet. Add them via Ctrl + E Admin Panel.</div>';
+      }
+
+      // Achievements
+      const achSub = document.querySelector('#achievements .section-head p'); if (achSub) achSub.textContent = siteData.achievements.subtitle;
+      const achRoot = document.querySelector('#achievements .container');
+      if (achRoot) {
+        const headHtml = achRoot.querySelector('.section-head').outerHTML;
+        const groups = {};
+        (siteData.achievements.items || []).forEach(it => {
+          const g = (it.group || 'General').trim();
+          if (!groups[g]) groups[g] = [];
+          groups[g].push(it);
+        });
+        const gHtml = Object.entries(groups).map(([name, list]) =>
+          `<div class="achievement-group"><h3 class="achievement-group-title">${esc(name)}</h3><div class="achievement-grid${list.length === 1 ? ' single' : ''}">${list.map(it =>
+            `<article class="achievement reveal visible"><strong>${esc(it.title)}</strong><p>${esc(it.description)}</p>${it.image ? `<img class="achievement-img" src="${esc(it.image)}" alt="${esc(it.title)}">` : ''}${it.link ? `<a class="item-link" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">View certificate ↗</a>` : ''}</article>`
+          ).join('')}</div></div>`
+        ).join('') || '<div class="empty-note">No achievements yet. Add them via Ctrl + E Admin Panel.</div>';
+        achRoot.innerHTML = headHtml + gHtml;
+      }
+
+      // Projects / Selected work
+      const prjSub = document.querySelector('#projects .section-head p'); if (prjSub) prjSub.textContent = siteData.projects.subtitle;
+      const prjList = document.querySelector('#projects .cards');
+      if (prjList) {
+        prjList.innerHTML = (siteData.projects.items || []).map(it => {
+          const tags = (it.tags || '').split(',').map(t => t.trim()).filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+          return `<article class="card reveal visible">${it.image ? `<img style="width:100%;height:130px;object-fit:cover;border-radius:11px;margin-bottom:12px" src="${esc(it.image)}" alt="${esc(it.title)}">` : `<div class="card-icon">${esc(it.icon || '💡')}</div>`}<h3>${esc(it.title)}</h3><p>${esc(it.description)}</p>${tags ? `<div class="tags">${tags}</div>` : ''}${it.link ? `<a class="item-link" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Open project ↗</a>` : ''}</article>`;
+        }).join('') || '<div class="empty-note">No projects yet. Add them via Ctrl + E Admin Panel.</div>';
+      }
+
+      // Experience
+      const expSub = document.querySelector('#leadership .section-head p'); if (expSub) expSub.textContent = siteData.experience.subtitle;
+      const expList = document.querySelector('#leadership .timeline');
+      if (expList) {
+        expList.innerHTML = (siteData.experience.items || []).map(it =>
+          `<article class="timeline-item reveal visible"><time>${esc(it.time)}</time><div><h3>${esc(it.title)}</h3><p>${esc(it.description)}</p>${it.image ? `<img class="timeline-img" src="${esc(it.image)}" alt="${esc(it.title)}">` : ''}${it.link ? `<a class="item-link" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">View details ↗</a>` : ''}</div></article>`
+        ).join('') || '<div class="empty-note">No experience entries yet. Add them via Ctrl + E Admin Panel.</div>';
+      }
+
+      // Research
+      const resSub = document.querySelector('#research .section-head p'); if (resSub) resSub.textContent = siteData.research.subtitle;
+      const resGrid = document.getElementById('managed-research');
+      if (resGrid) {
+        const items = siteData.research.items || [];
+        resGrid.innerHTML = items.map(it => {
+          const tags = (it.tags || '').split(',').map(t => t.trim()).filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('');
+          return `<article class="card managed-card reveal visible">${it.image ? `<img src="${esc(it.image)}" alt="${esc(it.title)}">` : ''}<h3>${esc(it.title)}</h3><p>${esc(it.description)}</p>${tags ? `<div class="tags">${tags}</div>` : ''}${it.link ? `<a class="managed-link" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">Open resource ↗</a>` : ''}</article>`;
+        }).join('');
+      }
+
+      // Skills
+      const skSub = document.querySelector('#skills .section-head p'); if (skSub) skSub.textContent = siteData.skills.subtitle;
+      const skGrid = document.querySelector('#skills .skills-grid');
+      if (skGrid) {
+        skGrid.innerHTML = (siteData.skills.items || []).map(it => {
+          const lis = (it.items || '').split(/\n/).map(s => s.trim()).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('');
+          return `<div class="skill-box reveal visible"><h3>${esc(it.title)}</h3><ul>${lis}</ul></div>`;
+        }).join('') || '<div class="empty-note">No skill groups yet. Add them via Ctrl + E Admin Panel.</div>';
+      }
+
+      // Contact
+      const c = siteData.contact;
+      const cBox = document.querySelector('#contact .contact-box');
+      if (cBox) {
+        const btns = [
+          c.email ? `<a class="btn primary" href="mailto:${esc(c.email)}">Email me ↗</a>` : '',
+          c.phone ? `<a class="btn" href="tel:${esc(c.phone.replace(/\s+/g, ''))}">${esc(c.phone)}</a>` : '',
+          c.github ? `<a class="btn" href="${esc(c.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : '',
+          c.linkedin ? `<a class="btn" href="${esc(c.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>` : ''
+        ].filter(Boolean).join('');
+        cBox.innerHTML = `<div><div class="kicker">08 / Contact</div><h2>${esc(c.title)}</h2><p>${esc(c.subtitle)}</p></div><div class="actions">${btns}</div>`;
+      }
+    }
+
+    // Admin UI
+    const adminOverlay = document.getElementById('adminOverlay');
+    const tabContent = document.getElementById('adminTabContent');
+
+    function openAdmin() {
+      adminOverlay.classList.add('open');
+      document.getElementById('adminPasscode').value = '';
+      document.getElementById('loginStatus').textContent = '';
+      document.getElementById('adminLogin').style.display = 'grid';
+      document.getElementById('adminWorkspace').classList.remove('unlocked');
+      document.getElementById('adminPasscode').focus();
+    }
+    function closeAdmin() { adminOverlay.classList.remove('open'); }
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') { e.preventDefault(); adminOverlay.classList.contains('open') ? closeAdmin() : openAdmin(); }
+      if (e.key === 'Escape' && adminOverlay.classList.contains('open')) closeAdmin();
+    });
+    document.getElementById('adminClose').addEventListener('click', closeAdmin);
+    adminOverlay.addEventListener('click', e => { if (e.target === adminOverlay) closeAdmin(); });
+    document.getElementById('adminLogin').addEventListener('submit', e => {
+      e.preventDefault();
+      if (document.getElementById('adminPasscode').value === ADMIN_PASSCODE) {
+        document.getElementById('adminLogin').style.display = 'none';
+        document.getElementById('adminWorkspace').classList.add('unlocked');
+        document.getElementById('loginStatus').textContent = '';
+        renderAdminTab();
+      } else {
+        document.getElementById('loginStatus').textContent = 'Incorrect passcode.';
+      }
+    });
+
+    document.getElementById('adminTabs').addEventListener('click', e => {
+      const btn = e.target.closest('.admin-tab');
+      if (!btn) return;
+      activeTab = btn.dataset.tab;
+      editState = {};
+      pendingImage = '';
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.toggle('active', t === btn));
+      setStatus('');
+      renderAdminTab();
+    });
+
+    function bindImageUpload(fileId, urlId, previewId, onSet) {
+      const fileEl = document.getElementById(fileId);
+      const urlEl = document.getElementById(urlId);
+      const prevEl = document.getElementById(previewId);
+      if (fileEl) fileEl.addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        if (f.size > 900 * 1024) { setStatus('Image must be under 900 KB, or use a URL.'); e.target.value = ''; return; }
+        const r = new FileReader(); r.onload = () => { onSet(r.result); if (prevEl) { prevEl.src = r.result; prevEl.style.display = 'block'; } setStatus(''); }; r.readAsDataURL(f);
+      });
+      if (urlEl) urlEl.addEventListener('input', e => {
+        const u = e.target.value.trim();
+        if (u) { onSet(''); if (fileEl) fileEl.value = ''; if (prevEl) { prevEl.src = u; prevEl.style.display = 'block'; } }
+      });
+    }
+
+    function moveItem(arr, idx, dir) {
+      const ni = idx + dir;
+      if (ni < 0 || ni >= arr.length) return;
+      [arr[idx], arr[ni]] = [arr[ni], arr[idx]];
+      saveData('Order updated.');
+      renderAdminTab();
+    }
+
+    function recordListHtml(arr, listKey, titleFn, subFn) {
+      if (!arr.length) return '<p class="admin-help">No items yet. Use the form above to add one.</p>';
+      return arr.map((it, i) => `
+        <div class="admin-record">
+          <div><strong>${esc(titleFn(it))}</strong><small>${esc(subFn(it))}</small></div>
+          <div class="admin-record-actions">
+            <button type="button" data-move="up" data-list="${listKey}" data-idx="${i}" title="Move up">↑</button>
+            <button type="button" data-move="down" data-list="${listKey}" data-idx="${i}" title="Move down">↓</button>
+            <button type="button" data-edit="${listKey}" data-id="${esc(it.id)}">Edit</button>
+            <button type="button" class="admin-danger" data-del="${listKey}" data-id="${esc(it.id)}">Delete</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderAdminTab() {
+      if (activeTab === 'profile') {
+        const p = siteData.profile;
+        let avData = p.avatar && p.avatar.startsWith('data:') ? p.avatar : '';
+        tabContent.innerHTML = `
+          <form class="admin-form" id="fProfile">
+            <div class="admin-row">
+              <label>Hero eyebrow <input id="pEyebrow" value="${esc(p.eyebrow)}"></label>
+              <label>Hero name <input id="pName" value="${esc(p.name)}" required></label>
+            </div>
+            <label>Hero introduction <textarea id="pIntro">${esc(p.intro)}</textarea></label>
+            <div class="admin-row">
+              <label>Monogram (when no photo) <input id="pMono" value="${esc(p.monogram)}" maxlength="6"></label>
+              <label>CV file / URL <input id="pCv" value="${esc(p.cvUrl)}" placeholder="249152-PPAS%20RASHMIKA%20CV.pdf"></label>
+            </div>
+            <label>Profile picture URL <input id="pAvatarUrl" type="url" value="${esc(avData ? '' : p.avatar)}" placeholder="https://..."></label>
+            <label>Or upload profile picture (&lt; 900 KB) <input id="pAvatarFile" type="file" accept="image/*"></label>
+            <img class="admin-preview" id="pAvatarPrev" alt="Preview" style="display:${p.avatar ? 'block' : 'none'}" src="${esc(p.avatar)}">
+            <div class="admin-row">
+              <label>Hero card title <input id="pCardTitle" value="${esc(p.cardTitle)}"></label>
+              <label>Footer copyright text <input id="pFooter" value="${esc(p.footerName)}"></label>
+            </div>
+            <label>Hero card description <textarea id="pCardDesc">${esc(p.cardDesc)}</textarea></label>
+            <div class="admin-row">
+              <label>Stat 1 value <input id="pS1V" value="${esc(p.stat1Val)}"></label>
+              <label>Stat 1 label <input id="pS1L" value="${esc(p.stat1Label)}"></label>
+            </div>
+            <div class="admin-row">
+              <label>Stat 2 value <input id="pS2V" value="${esc(p.stat2Val)}"></label>
+              <label>Stat 2 label <input id="pS2L" value="${esc(p.stat2Label)}"></label>
+            </div>
+            <div class="admin-actions">
+              <button class="btn primary" type="submit">Save Profile</button>
+              <button class="btn" type="button" id="pRemAv">Remove Photo</button>
+            </div>
+          </form>`;
+        bindImageUpload('pAvatarFile', 'pAvatarUrl', 'pAvatarPrev', v => avData = v);
+        document.getElementById('pRemAv').addEventListener('click', () => { avData = ''; document.getElementById('pAvatarUrl').value = ''; document.getElementById('pAvatarFile').value = ''; document.getElementById('pAvatarPrev').style.display = 'none'; p.avatar = ''; setStatus('Photo cleared. Click Save Profile to apply.'); });
+        document.getElementById('fProfile').addEventListener('submit', e => {
+          e.preventDefault();
+          siteData.profile = {
+            eyebrow: document.getElementById('pEyebrow').value.trim(),
+            name: document.getElementById('pName').value.trim() || DEFAULT_DATA.profile.name,
+            intro: document.getElementById('pIntro').value.trim(),
+            monogram: document.getElementById('pMono').value.trim() || 'PPAS',
+            avatar: avData || document.getElementById('pAvatarUrl').value.trim(),
+            cardTitle: document.getElementById('pCardTitle').value.trim(),
+            cardDesc: document.getElementById('pCardDesc').value.trim(),
+            stat1Val: document.getElementById('pS1V').value.trim(),
+            stat1Label: document.getElementById('pS1L').value.trim(),
+            stat2Val: document.getElementById('pS2V').value.trim(),
+            stat2Label: document.getElementById('pS2L').value.trim(),
+            cvUrl: document.getElementById('pCv').value.trim(),
+            footerName: document.getElementById('pFooter').value.trim()
+          };
+          saveData('Profile & Hero saved.');
+        });
+      }
+
+      else if (activeTab === 'about') {
+        const ab = siteData.about;
+        const ep = editState.paragraphs ? ab.paragraphs.find(x => x.id === editState.paragraphs) : null;
+        const er = editState.infoRows ? ab.infoRows.find(x => x.id === editState.infoRows) : null;
+        tabContent.innerHTML = `
+          <form class="admin-form" id="fAbSub">
+            <label>Section subtitle <input id="abSub" value="${esc(ab.subtitle)}"></label>
+            <div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">Save Subtitle</button></div>
+          </form>
+          <h3 class="admin-subhead">Bio Paragraphs</h3>
+          <form class="admin-editor" id="fAbP">
+            <label>${ep ? 'Edit paragraph' : 'Add new paragraph'} <textarea id="abPText" required>${esc(ep ? ep.text : '')}</textarea></label>
+            <div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">${ep ? 'Update Paragraph' : '＋ Add Paragraph'}</button>${ep ? '<button class="btn" type="button" id="abPCancel">Cancel</button>' : ''}</div>
+          </form>
+          <div class="admin-records">${recordListHtml(ab.paragraphs, 'paragraphs', () => 'Paragraph', x => x.text)}</div>
+          <h3 class="admin-subhead">Info Table Rows</h3>
+          <form class="admin-editor" id="fAbR">
+            <div class="admin-row">
+              <label>Label (e.g. University) <input id="abRLabel" value="${esc(er ? er.label : '')}" required></label>
+              <label>Value <input id="abRVal" value="${esc(er ? er.value : '')}" required></label>
+            </div>
+            <div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">${er ? 'Update Row' : '＋ Add Row'}</button>${er ? '<button class="btn" type="button" id="abRCancel">Cancel</button>' : ''}</div>
+          </form>
+          <div class="admin-records">${recordListHtml(ab.infoRows, 'infoRows', x => x.label, x => x.value)}</div>`;
+        document.getElementById('fAbSub').addEventListener('submit', e => { e.preventDefault(); ab.subtitle = document.getElementById('abSub').value.trim(); saveData('About subtitle saved.'); });
+        document.getElementById('fAbP').addEventListener('submit', e => {
+          e.preventDefault(); const t = document.getElementById('abPText').value.trim(); if (!t) return;
+          if (ep) ep.text = t; else ab.paragraphs.push({ id: uid('ab-p'), text: t });
+          editState.paragraphs = null; saveData('Paragraph saved.'); renderAdminTab();
+        });
+        if (document.getElementById('abPCancel')) document.getElementById('abPCancel').addEventListener('click', () => { editState.paragraphs = null; renderAdminTab(); });
+        document.getElementById('fAbR').addEventListener('submit', e => {
+          e.preventDefault(); const l = document.getElementById('abRLabel').value.trim(), v = document.getElementById('abRVal').value.trim(); if (!l || !v) return;
+          if (er) { er.label = l; er.value = v; } else ab.infoRows.push({ id: uid('ab-r'), label: l, value: v });
+          editState.infoRows = null; saveData('Info row saved.'); renderAdminTab();
+        });
+        if (document.getElementById('abRCancel')) document.getElementById('abRCancel').addEventListener('click', () => { editState.infoRows = null; renderAdminTab(); });
+        bindListActions({ paragraphs: ab.paragraphs, infoRows: ab.infoRows });
+      }
+
+      else if (activeTab === 'education' || activeTab === 'experience') {
+        const sec = siteData[activeTab];
+        const label = activeTab === 'education' ? 'Education' : 'Experience';
+        const editing = editState[activeTab] ? sec.items.find(x => x.id === editState[activeTab]) : null;
+        pendingImage = editing && editing.image && editing.image.startsWith('data:') ? editing.image : '';
+        tabContent.innerHTML = `
+          <form class="admin-form" id="fSub"><label>Section subtitle <input id="sSub" value="${esc(sec.subtitle)}"></label><div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">Save Subtitle</button></div></form>
+          <form class="admin-editor" id="fItem">
+            <h3 class="admin-subhead" style="margin:0">${editing ? 'Edit ' + label : 'Add New ' + label}</h3>
+            <div class="admin-row">
+              <label>Time / Period <input id="iTime" value="${esc(editing ? editing.time : '')}" placeholder="e.g. 2024 – Present" required></label>
+              <label>Title <input id="iTitle" value="${esc(editing ? editing.title : '')}" required></label>
+            </div>
+            <label>Description <textarea id="iDesc" required>${esc(editing ? editing.description : '')}</textarea></label>
+            <div class="admin-row">
+              <label>Link URL (optional) <input id="iLink" type="url" value="${esc(editing ? editing.link : '')}" placeholder="https://..."></label>
+              <label>Image URL (optional) <input id="iImgUrl" type="url" value="${esc(editing && editing.image && !editing.image.startsWith('data:') ? editing.image : '')}" placeholder="https://..."></label>
+            </div>
+            <label>Or upload image (&lt; 900 KB) <input id="iImgFile" type="file" accept="image/*"></label>
+            <img class="admin-preview" id="iPrev" style="display:${editing && editing.image ? 'block' : 'none'}" src="${esc(editing ? editing.image : '')}" alt="Preview">
+            <div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">${editing ? 'Update' : '＋ Add'}</button>${editing ? '<button class="btn" type="button" id="iCancel">Cancel</button>' : ''}${editing && editing.image ? '<button class="btn" type="button" id="iRemImg">Remove Image</button>' : ''}</div>
+          </form>
+          <div class="admin-records">${recordListHtml(sec.items, activeTab, x => x.title, x => x.time + ' · ' + x.description)}</div>`;
+        document.getElementById('fSub').addEventListener('submit', e => { e.preventDefault(); sec.subtitle = document.getElementById('sSub').value.trim(); saveData(label + ' subtitle saved.'); });
+        bindImageUpload('iImgFile', 'iImgUrl', 'iPrev', v => pendingImage = v);
+        if (document.getElementById('iRemImg')) document.getElementById('iRemImg').addEventListener('click', () => { pendingImage = ''; document.getElementById('iImgUrl').value = ''; document.getElementById('iPrev').style.display = 'none'; editing.image = ''; });
+        if (document.getElementById('iCancel')) document.getElementById('iCancel').addEventListener('click', () => { editState[activeTab] = null; renderAdminTab(); });
+        document.getElementById('fItem').addEventListener('submit', e => {
+          e.preventDefault();
+          const item = { id: editing ? editing.id : uid(activeTab.slice(0, 3)), time: document.getElementById('iTime').value.trim(), title: document.getElementById('iTitle').value.trim(), description: document.getElementById('iDesc').value.trim(), link: document.getElementById('iLink').value.trim(), image: pendingImage || document.getElementById('iImgUrl').value.trim() };
+          if (editing) { const idx = sec.items.findIndex(x => x.id === editing.id); sec.items[idx] = item; } else sec.items.push(item);
+          editState[activeTab] = null; pendingImage = ''; saveData(label + ' saved.'); renderAdminTab();
+        });
+        bindListActions({ [activeTab]: sec.items });
+      }
+
+      else if (activeTab === 'achievements') {
+        const sec = siteData.achievements;
+        const editing = editState.achievements ? sec.items.find(x => x.id === editState.achievements) : null;
+        pendingImage = editing && editing.image && editing.image.startsWith('data:') ? editing.image : '';
+        tabContent.innerHTML = `
+          <form class="admin-form" id="fSub"><label>Section subtitle <input id="sSub" value="${esc(sec.subtitle)}"></label><div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">Save Subtitle</button></div></form>
+          <form class="admin-editor" id="fItem">
+            <h3 class="admin-subhead" style="margin:0">${editing ? 'Edit Achievement' : 'Add New Achievement'}</h3>
+            <div class="admin-row">
+              <label>Category / Group <input id="iGroup" list="achGroups" value="${esc(editing ? editing.group : 'Professional Certifications')}" required><datalist id="achGroups"><option value="Professional Certifications"><option value="Diplomas"><option value="Academic & Event Recognitions"></datalist></label>
+              <label>Title <input id="iTitle" value="${esc(editing ? editing.title : '')}" required></label>
+            </div>
+            <label>Description <textarea id="iDesc" required>${esc(editing ? editing.description : '')}</textarea></label>
+            <div class="admin-row">
+              <label>Certificate Link (optional) <input id="iLink" type="url" value="${esc(editing ? editing.link : '')}" placeholder="https://..."></label>
+              <label>Image URL (optional) <input id="iImgUrl" type="url" value="${esc(editing && editing.image && !editing.image.startsWith('data:') ? editing.image : '')}" placeholder="https://..."></label>
+            </div>
+            <label>Or upload image (&lt; 900 KB) <input id="iImgFile" type="file" accept="image/*"></label>
+            <img class="admin-preview" id="iPrev" style="display:${editing && editing.image ? 'block' : 'none'}" src="${esc(editing ? editing.image : '')}" alt="Preview">
+            <div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">${editing ? 'Update' : '＋ Add'}</button>${editing ? '<button class="btn" type="button" id="iCancel">Cancel</button>' : ''}${editing && editing.image ? '<button class="btn" type="button" id="iRemImg">Remove Image</button>' : ''}</div>
+          </form>
+          <div class="admin-records">${recordListHtml(sec.items, 'achievements', x => x.title, x => x.group + ' · ' + x.description)}</div>`;
+        document.getElementById('fSub').addEventListener('submit', e => { e.preventDefault(); sec.subtitle = document.getElementById('sSub').value.trim(); saveData('Achievements subtitle saved.'); });
+        bindImageUpload('iImgFile', 'iImgUrl', 'iPrev', v => pendingImage = v);
+        if (document.getElementById('iRemImg')) document.getElementById('iRemImg').addEventListener('click', () => { pendingImage = ''; document.getElementById('iImgUrl').value = ''; document.getElementById('iPrev').style.display = 'none'; editing.image = ''; });
+        if (document.getElementById('iCancel')) document.getElementById('iCancel').addEventListener('click', () => { editState.achievements = null; renderAdminTab(); });
+        document.getElementById('fItem').addEventListener('submit', e => {
+          e.preventDefault();
+          const item = { id: editing ? editing.id : uid('ach'), group: document.getElementById('iGroup').value.trim() || 'General', title: document.getElementById('iTitle').value.trim(), description: document.getElementById('iDesc').value.trim(), link: document.getElementById('iLink').value.trim(), image: pendingImage || document.getElementById('iImgUrl').value.trim() };
+          if (editing) { const idx = sec.items.findIndex(x => x.id === editing.id); sec.items[idx] = item; } else sec.items.push(item);
+          editState.achievements = null; pendingImage = ''; saveData('Achievement saved.'); renderAdminTab();
+        });
+        bindListActions({ achievements: sec.items });
+      }
+
+      else if (activeTab === 'projects' || activeTab === 'research') {
+        const sec = siteData[activeTab];
+        const label = activeTab === 'projects' ? 'Project' : 'Research';
+        const editing = editState[activeTab] ? sec.items.find(x => x.id === editState[activeTab]) : null;
+        pendingImage = editing && editing.image && editing.image.startsWith('data:') ? editing.image : '';
+        tabContent.innerHTML = `
+          <form class="admin-form" id="fSub"><label>Section subtitle <input id="sSub" value="${esc(sec.subtitle)}"></label><div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">Save Subtitle</button></div></form>
+          <form class="admin-editor" id="fItem">
+            <h3 class="admin-subhead" style="margin:0">${editing ? 'Edit ' + label : 'Add New ' + label}</h3>
+            <div class="admin-row">
+              ${activeTab === 'projects' ? `<label>Icon emoji <input id="iIcon" value="${esc(editing ? editing.icon : '💡')}" maxlength="8"></label>` : `<label>Tags (comma separated) <input id="iTags" value="${esc(editing ? editing.tags : '')}" placeholder="e.g. Nanoscience, Sensors"></label>`}
+              <label>Title <input id="iTitle" value="${esc(editing ? editing.title : '')}" required></label>
+            </div>
+            <label>Description <textarea id="iDesc" required>${esc(editing ? editing.description : '')}</textarea></label>
+            ${activeTab === 'projects' ? `<label>Tags (comma separated) <input id="iTags" value="${esc(editing ? editing.tags : '')}" placeholder="e.g. C++, OOP, SQLite"></label>` : ''}
+            <div class="admin-row">
+              <label>Link URL (optional) <input id="iLink" type="url" value="${esc(editing ? editing.link : '')}" placeholder="https://..."></label>
+              <label>Image URL (optional) <input id="iImgUrl" type="url" value="${esc(editing && editing.image && !editing.image.startsWith('data:') ? editing.image : '')}" placeholder="https://..."></label>
+            </div>
+            <label>Or upload image (&lt; 900 KB) <input id="iImgFile" type="file" accept="image/*"></label>
+            <img class="admin-preview" id="iPrev" style="display:${editing && editing.image ? 'block' : 'none'}" src="${esc(editing ? editing.image : '')}" alt="Preview">
+            <div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">${editing ? 'Update' : '＋ Add'}</button>${editing ? '<button class="btn" type="button" id="iCancel">Cancel</button>' : ''}${editing && editing.image ? '<button class="btn" type="button" id="iRemImg">Remove Image</button>' : ''}</div>
+          </form>
+          <div class="admin-records">${recordListHtml(sec.items, activeTab, x => (x.icon ? x.icon + ' ' : '') + x.title, x => x.description)}</div>`;
+        document.getElementById('fSub').addEventListener('submit', e => { e.preventDefault(); sec.subtitle = document.getElementById('sSub').value.trim(); saveData(label + ' subtitle saved.'); });
+        bindImageUpload('iImgFile', 'iImgUrl', 'iPrev', v => pendingImage = v);
+        if (document.getElementById('iRemImg')) document.getElementById('iRemImg').addEventListener('click', () => { pendingImage = ''; document.getElementById('iImgUrl').value = ''; document.getElementById('iPrev').style.display = 'none'; editing.image = ''; });
+        if (document.getElementById('iCancel')) document.getElementById('iCancel').addEventListener('click', () => { editState[activeTab] = null; renderAdminTab(); });
+        document.getElementById('fItem').addEventListener('submit', e => {
+          e.preventDefault();
+          const item = { id: editing ? editing.id : uid(activeTab.slice(0, 3)), title: document.getElementById('iTitle').value.trim(), description: document.getElementById('iDesc').value.trim(), tags: document.getElementById('iTags').value.trim(), link: document.getElementById('iLink').value.trim(), image: pendingImage || document.getElementById('iImgUrl').value.trim() };
+          if (activeTab === 'projects') item.icon = document.getElementById('iIcon').value.trim() || '💡';
+          if (editing) { const idx = sec.items.findIndex(x => x.id === editing.id); sec.items[idx] = item; } else sec.items.push(item);
+          editState[activeTab] = null; pendingImage = ''; saveData(label + ' saved.'); renderAdminTab();
+        });
+        bindListActions({ [activeTab]: sec.items });
+      }
+
+      else if (activeTab === 'skills') {
+        const sec = siteData.skills;
+        const editing = editState.skills ? sec.items.find(x => x.id === editState.skills) : null;
+        tabContent.innerHTML = `
+          <form class="admin-form" id="fSub"><label>Section subtitle <input id="sSub" value="${esc(sec.subtitle)}"></label><div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">Save Subtitle</button></div></form>
+          <form class="admin-editor" id="fItem">
+            <h3 class="admin-subhead" style="margin:0">${editing ? 'Edit Skill Group' : 'Add New Skill Group'}</h3>
+            <label>Group title <input id="iTitle" value="${esc(editing ? editing.title : '')}" placeholder="e.g. Programming & AI" required></label>
+            <label>Skills (one per line) <textarea id="iItems" style="min-height:110px" required>${esc(editing ? editing.items : '')}</textarea></label>
+            <div class="admin-actions" style="margin-top:0"><button class="btn primary" type="submit">${editing ? 'Update Group' : '＋ Add Group'}</button>${editing ? '<button class="btn" type="button" id="iCancel">Cancel</button>' : ''}</div>
+          </form>
+          <div class="admin-records">${recordListHtml(sec.items, 'skills', x => x.title, x => x.items.replace(/\n/g, ' · '))}</div>`;
+        document.getElementById('fSub').addEventListener('submit', e => { e.preventDefault(); sec.subtitle = document.getElementById('sSub').value.trim(); saveData('Skills subtitle saved.'); });
+        if (document.getElementById('iCancel')) document.getElementById('iCancel').addEventListener('click', () => { editState.skills = null; renderAdminTab(); });
+        document.getElementById('fItem').addEventListener('submit', e => {
+          e.preventDefault();
+          const item = { id: editing ? editing.id : uid('sk'), title: document.getElementById('iTitle').value.trim(), items: document.getElementById('iItems').value.trim() };
+          if (editing) { const idx = sec.items.findIndex(x => x.id === editing.id); sec.items[idx] = item; } else sec.items.push(item);
+          editState.skills = null; saveData('Skill group saved.'); renderAdminTab();
+        });
+        bindListActions({ skills: sec.items });
+      }
+
+      else if (activeTab === 'contact') {
+        const c = siteData.contact;
+        tabContent.innerHTML = `
+          <form class="admin-form" id="fContact">
+            <label>Heading <input id="cTitle" value="${esc(c.title)}" required></label>
+            <label>Subtitle <textarea id="cSub">${esc(c.subtitle)}</textarea></label>
+            <div class="admin-row">
+              <label>Email address <input id="cEmail" type="email" value="${esc(c.email)}" placeholder="you@example.com"></label>
+              <label>Phone number (optional) <input id="cPhone" value="${esc(c.phone || '')}" placeholder="e.g. 071 0819623"></label>
+            </div>
+            <div class="admin-row">
+              <label>GitHub URL <input id="cGithub" type="url" value="${esc(c.github)}" placeholder="https://github.com/username"></label>
+              <label>LinkedIn URL <input id="cLinkedin" type="url" value="${esc(c.linkedin)}" placeholder="https://www.linkedin.com/in/username/"></label>
+            </div>
+            <div class="admin-actions"><button class="btn primary" type="submit">Save Contact</button></div>
+          </form>
+          <h3 class="admin-subhead">Backup, Import &amp; Reset</h3>
+          <p class="admin-help">Save a JSON backup of all your portfolio data or restore it on another device/browser.</p>
+          <div class="admin-backup-bar">
+            <button class="btn" type="button" id="btnExport">Export JSON ↓</button>
+            <label class="btn" style="cursor:pointer">Import JSON ↑<input type="file" id="btnImport" accept="application/json" style="display:none"></label>
+            <button class="btn admin-danger" type="button" id="btnReset">Reset All to Default</button>
+          </div>`;
+        document.getElementById('fContact').addEventListener('submit', e => {
+          e.preventDefault();
+          siteData.contact = {
+            title: document.getElementById('cTitle').value.trim(),
+            subtitle: document.getElementById('cSub').value.trim(),
+            email: document.getElementById('cEmail').value.trim(),
+            phone: document.getElementById('cPhone').value.trim(),
+            github: document.getElementById('cGithub').value.trim(),
+            linkedin: document.getElementById('cLinkedin').value.trim()
+          };
+          saveData('Contact details saved.');
+        });
+        document.getElementById('btnExport').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(siteData, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'portfolio-data.json'; a.click(); URL.revokeObjectURL(a.href);
+          setStatus('Backup exported as portfolio-data.json.');
+        });
+        document.getElementById('btnImport').addEventListener('change', e => {
+          const f = e.target.files[0]; if (!f) return;
+          const r = new FileReader(); r.onload = () => {
+            try { const d = JSON.parse(r.result); siteData = { ...deepClone(DEFAULT_DATA), ...d }; saveData('Backup imported successfully.'); renderAdminTab(); }
+            catch (err) { setStatus('Invalid JSON backup file.'); }
+          }; r.readAsText(f);
+        });
+        document.getElementById('btnReset').addEventListener('click', () => {
+          if (confirm('Reset ALL website sections back to the default CV data?')) {
+            siteData = deepClone(DEFAULT_DATA); localStorage.removeItem(STORAGE_KEY); renderSite(); renderAdminTab(); setStatus('All data reset to defaults.');
+          }
+        });
+      }
+    }
+
+    function bindListActions(map) {
+      tabContent.querySelectorAll('.admin-records').forEach(root => {
+        root.addEventListener('click', e => {
+          const btn = e.target.closest('button'); if (!btn) return;
+          const listKey = btn.dataset.list || btn.dataset.edit || btn.dataset.del;
+          const arr = map[listKey]; if (!arr) return;
+          if (btn.dataset.move) {
+            moveItem(arr, Number(btn.dataset.idx), btn.dataset.move === 'up' ? -1 : 1);
+          } else if (btn.dataset.edit) {
+            editState[listKey] = btn.dataset.id;
+            renderAdminTab();
+            const ed = tabContent.querySelector('.admin-editor'); if (ed) ed.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } else if (btn.dataset.del) {
+            if (confirm('Delete this item?')) {
+              const idx = arr.findIndex(x => x.id === btn.dataset.id);
+              if (idx >= 0) arr.splice(idx, 1);
+              if (editState[listKey] === btn.dataset.id) editState[listKey] = null;
+              saveData('Item deleted.');
+              renderAdminTab();
+            }
+          }
+        });
+      });
+    }
+
+    // Init
+    renderSite();
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? '✕' : '☰'; });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.textContent = '☰'; }));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const activeObserver = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id)); } }), { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => activeObserver.observe(section));
   </script>
 </body>
 </html>
