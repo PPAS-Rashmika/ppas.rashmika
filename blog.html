@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blog of P.P.A.S. Rashmika — articles, notes, media, and documents on Engineering Technology, Nanoscience, Electronics, Programming, and AI.">
+  <meta name="theme-color" content="#081426">
+  <meta property="og:title" content="P.P.A.S. Rashmika | Blog">
+  <meta property="og:description" content="Engineering, technology, nanoscience, projects and learning notes.">
+  <title>P.P.A.S. Rashmika | Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071321;--panel:#0d1d31;--panel2:#10243b;--text:#edf5ff;--muted:#9fb1c7;--blue:#57b8ff;--cyan:#6ce5e1;--green:#4de19c;--teal:#2bb7c4;--line:rgba(164,195,225,.15);--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 85% 5%,rgba(41,129,191,.16),transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.65}
+    main{flex:1}
+    a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(var(--max),calc(100% - 40px));margin:auto}
+
+    /* Navigation (matched to index.html) */
+    .nav-wrap{position:sticky;top:0;z-index:20;background:rgba(7,19,33,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    nav{height:74px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font:700 1.05rem "Space Grotesk";letter-spacing:.04em}.brand span{color:var(--blue)}
+    .nav-links{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:.9rem}
+    .nav-links a{white-space:nowrap;transition:color .18s}.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:10px;cursor:pointer}
+
+    /* Hero */
+    .blog-hero{padding:64px 0 34px;display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}
+    .eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--cyan);font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
+    h1,h2,h3{font-family:"Space Grotesk";line-height:1.15;margin:0}
+    h1{font-size:clamp(2.5rem,5.4vw,4.4rem);letter-spacing:-.05em;margin:18px 0 16px}
+    h1 span{color:var(--blue)}
+    .blog-hero p{color:var(--muted);font-size:1.05rem;max-width:620px;margin:0}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:26px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;transition:.2s}
+    .btn.primary{background:linear-gradient(110deg,#258fe0,#42c8dc);color:#031321;border:0}
+    .btn.sm{padding:7px 12px;font-size:.83rem;border-radius:9px}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+    /* Summary Card */
+    .hero-card{border:1px solid rgba(87,184,255,.28);background:linear-gradient(145deg,rgba(20,49,76,.9),rgba(9,25,43,.86));border-radius:26px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.25);position:relative;overflow:hidden}
+    .hero-card:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(87,184,255,.13);filter:blur(2px);right:-70px;top:-70px}
+    .hero-card h3{font-size:1.25rem;margin-bottom:8px}
+    .hero-card p{font-size:.92rem;color:var(--muted);margin:0}
+    .quick-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+    .stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:13px}
+    .stat strong{display:block;color:var(--cyan);font:600 1.2rem "Space Grotesk"}
+    .stat small{color:var(--muted);font-size:.82rem}
+
+    /* Controls / Filter Bar */
+    .controls-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 22px;background:#0f1929;border:1px solid var(--line);border-radius:12px;margin:12px 0 28px}
+    .filter-pills{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{background:#09192a;color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:99px;font-size:.84rem;font-weight:600;cursor:pointer;transition:.18s}
+    .pill:hover{color:var(--text);border-color:rgba(87,184,255,.45)}
+    .pill.active{background:linear-gradient(110deg,#258fe0,#42c8dc);color:#031321;border-color:transparent}
+    .search-box{position:relative;flex:1;min-width:220px;max-width:320px}
+    .search-box input{width:100%;background:#071321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:inherit;font-size:.9rem;outline:none;transition:border-color .18s}
+    .search-box input:focus{border-color:var(--blue)}
+
+    /* Blog Cards Grid */
+    .posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;padding-bottom:36px}
+    .post-card{display:flex;flex-direction:column;background:#0f1929;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 16px 45px rgba(0,0,0,.22);transition:transform .22s ease,border-color .22s ease}
+    .post-card:hover{transform:translateY(-4px);border-color:rgba(87,184,255,.42)}
+    .post-cover{width:100%;height:185px;object-fit:cover;display:block;border-bottom:1px solid var(--line);background:#09192a}
+    .post-cover-placeholder{height:10px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+    .post-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+    .post-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+    .post-cat{color:var(--cyan);font-weight:700}
+    .post-card h2{font-size:1.25rem;line-height:1.3;margin-bottom:10px;letter-spacing:-.02em}
+    .post-excerpt{color:var(--muted);font-size:.93rem;line-height:1.62;margin:0 0 14px;flex:1}
+    .post-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+    .tag{font-size:.74rem;color:#bfe8ff;background:rgba(87,184,255,.1);border:1px solid rgba(87,184,255,.18);padding:4px 9px;border-radius:99px}
+    .media-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .media-badge{font-size:.73rem;color:var(--green);background:rgba(77,225,156,.09);border:1px solid rgba(77,225,156,.22);padding:3px 9px;border-radius:99px}
+    .post-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line)}
+    .read-time{font-size:.82rem;color:var(--muted)}
+    .read-btn{background:none;border:0;color:var(--cyan);font-weight:700;font-size:.88rem;cursor:pointer;padding:4px 0;transition:color .18s}
+    .read-btn:hover{color:var(--blue)}
+    .empty-state{grid-column:1/-1;text-align:center;padding:48px 24px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);background:rgba(255,255,255,.015)}
+
+    /* Article Reader Modal */
+    .reader-overlay{position:fixed;inset:0;z-index:90;background:rgba(3,10,18,.84);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+    .reader-overlay.open{display:flex}
+    .reader-modal{width:min(860px,96vw);max-height:92vh;display:flex;flex-direction:column;background:#0d1d31;border:1px solid rgba(87,184,255,.35);border-radius:20px;overflow:hidden;box-shadow:0 30px 95px rgba(0,0,0,.55)}
+    .reader-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 24px;border-bottom:1px solid var(--line);background:#10243b}
+    .reader-head-meta{display:flex;align-items:center;gap:12px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
+    .reader-close{background:#172b42;color:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 13px;cursor:pointer}
+    .reader-close:hover{border-color:rgba(87,184,255,.55)}
+    .reader-content{padding:28px 32px 38px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(87,184,255,.4) transparent}
+    .reader-cover{width:100%;max-height:360px;object-fit:cover;border-radius:14px;margin-bottom:22px;border:1px solid var(--line)}
+    .reader-content h1{font-size:clamp(1.7rem,3.4vw,2.45rem);letter-spacing:-.035em;margin:0 0 14px}
+    .reader-article{color:#d6e3f3;font-size:1.01rem;line-height:1.78;margin-top:20px}
+    .reader-article p{margin:0 0 16px}
+    .reader-article h3{font-size:1.22rem;color:var(--cyan);margin:24px 0 10px}
+    .reader-section{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+    .reader-section-title{font:700 .9rem "Space Grotesk";letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin:0 0 14px}
+    .reader-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+    .reader-gallery figure{margin:0;background:#071321;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .reader-gallery img{width:100%;height:170px;object-fit:cover;display:block;cursor:zoom-in;transition:transform .2s}
+    .reader-gallery img:hover{transform:scale(1.03)}
+    .reader-gallery figcaption{padding:8px 10px;font-size:.8rem;color:var(--muted)}
+    .reader-videos{display:grid;gap:16px}
+    .video-card{background:#071321;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:12px}
+    .video-card video,.video-card iframe{width:100%;max-height:420px;border-radius:8px;background:#000;display:block;border:0}
+    .video-card iframe{aspect-ratio:16/9}
+    .video-card .video-label{font-size:.86rem;color:var(--muted);margin-top:8px}
+    .reader-docs{display:grid;gap:10px}
+    .doc-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;background:#09192a;border:1px solid var(--line);border-radius:12px}
+    .doc-info{display:flex;align-items:center;gap:12px;min-width:0}
+    .doc-icon{width:38px;height:38px;border-radius:10px;background:rgba(43,183,196,.15);color:var(--cyan);display:grid;place-items:center;font-size:1.1rem;flex-shrink:0}
+    .doc-name{font-weight:600;font-size:.93rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .doc-sub{font-size:.78rem;color:var(--muted)}
+    .doc-actions{display:flex;gap:8px;flex-shrink:0}
+    .reader-links{display:flex;gap:10px;flex-wrap:wrap}
+    .link-chip{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;background:rgba(87,184,255,.1);border:1px solid rgba(87,184,255,.28);border-radius:11px;color:#dff3ff;font-weight:600;font-size:.9rem;transition:.18s}
+    .link-chip:hover{background:rgba(87,184,255,.2);transform:translateY(-2px)}
+
+    /* Image Lightbox */
+    .lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:94vw;max-height:92vh;border-radius:12px;border:1px solid var(--line)}
+
+    /* Back to top & Footer */
+    .back-to-top{position:fixed;right:24px;bottom:24px;z-index:30;width:44px;height:44px;display:grid;place-items:center;background:#162438;border:1px solid var(--line);color:#edf5ff;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,background .18s;border-radius:4px}
+    .back-to-top.show{opacity:1;pointer-events:auto;transform:none}.back-to-top:hover{background:#2bb7c4;color:#041727;border-color:#2bb7c4}
+    footer{padding:34px 0 27px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:24px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+
+    /* Local Blog Admin Panel (Ctrl + E) */
+    .admin-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.76);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:14px}
+    .admin-overlay.open{display:flex}
+    .admin-panel{width:min(1140px,96vw);height:min(94vh,940px);max-height:94vh;display:flex;flex-direction:column;overflow:hidden;background:#0d1d31;border:1px solid rgba(87,184,255,.38);border-radius:20px;padding:22px 26px;box-shadow:0 25px 90px #000b}
+    .admin-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:6px;flex-shrink:0}
+    .admin-head h2{font:600 1.45rem "Space Grotesk"}
+    .admin-close{background:#172b42;color:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}
+    .admin-help{font-size:.86rem;color:var(--muted);margin:0 0 12px;flex-shrink:0}
+    .admin-login{display:grid;gap:14px;width:100%;max-width:440px;margin:auto;padding:28px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+    .admin-workspace{display:none}.admin-workspace.unlocked{display:flex;flex-direction:column;flex:1;min-height:0}
+    .folder-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;background:rgba(43,183,196,.08);border:1px solid rgba(108,229,225,.28);border-radius:12px;flex-shrink:0}
+    .folder-status{font-size:.86rem;color:#d6e3f3}.folder-status strong{color:var(--cyan)}
+    .folder-status.connected strong{color:var(--green)}
+    .admin-body{flex:1;min-height:0;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(87,184,255,.4) transparent}
+    .admin-editor{display:grid;gap:14px;background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+    .admin-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .admin-login label,.admin-editor label{display:grid;gap:6px;color:#c9d8e8;font-size:.87rem}
+    .admin-login input,.admin-editor input,.admin-editor textarea,.admin-editor select{width:100%;background:#071321;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:inherit}
+    .admin-editor textarea{min-height:105px;resize:vertical;line-height:1.55}
+    .media-box{background:#09192a;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+    .media-box-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .media-box-title{font:600 .9rem "Space Grotesk";color:var(--cyan)}
+    .inline-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .inline-add input{flex:1;min-width:160px}
+    .attach-list{display:grid;gap:8px}
+    .attach-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;background:#071321;border:1px solid var(--line);border-radius:9px;font-size:.84rem}
+    .attach-item-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .attach-thumb{width:42px;height:32px;object-fit:cover;border-radius:6px;flex-shrink:0}
+    .attach-meta{min-width:0}
+    .attach-meta strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .attach-meta small{display:block;color:var(--muted);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+    .admin-status{color:var(--cyan);font-size:.86rem;min-height:1.3em;margin-top:8px;flex-shrink:0}
+    .admin-records{display:grid;gap:10px;margin-top:12px}
+    .admin-record{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#09192a}
+    .admin-record strong{display:block;font-size:.95rem}
+    .admin-record small{display:block;color:var(--muted);margin-top:4px;font-size:.84rem}
+    .admin-record-actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
+    .admin-record-actions button{border:1px solid var(--line);background:#142b43;color:var(--text);padding:7px 11px;border-radius:8px;cursor:pointer;font-size:.82rem}
+    .admin-record-actions button:hover{border-color:rgba(87,184,255,.55)}
+    .admin-danger{border-color:rgba(255,100,100,.35)!important;color:#ffaaaa!important}
+    .admin-backup-bar{display:flex;gap:10px;flex-wrap:wrap;padding:14px;border:1px dashed var(--line);border-radius:12px;margin-top:18px;background:rgba(255,255,255,.02)}
+
+    @media(max-width:960px){.menu-btn{display:block}.nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:#09192a;padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px}.nav-links.open{display:flex}}
+    @media(max-width:850px){.blog-hero{grid-template-columns:1fr;padding:48px 0 24px}.hero-card{max-width:520px}}
+    @media(max-width:620px){.container{width:min(100% - 28px,var(--max))}nav{height:66px}.nav-links{top:66px}.reader-content{padding:20px 18px 26px}.admin-panel{width:100%;height:96vh;padding:16px;border-radius:14px}.admin-row{grid-template-columns:1fr}.admin-record,.doc-card{flex-direction:column;align-items:flex-start}.back-to-top{right:14px;bottom:14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="index.html">PPAS<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Portfolio</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects">Selected work</a>
+        <a href="index.html#research">Research</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <header class="blog-hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Engineering · Technology · Notes</div>
+        <h1>Blog &amp;<br><span>Articles.</span></h1>
+        <p>Notes, technical write-ups, media, and documents on Material &amp; Nano Science Technology, electronics, programming, AI workflows, and university projects.</p>
+        <div class="actions">
+          <a class="btn" href="index.html">Back to Portfolio</a>
+        </div>
+      </div>
+      <aside class="hero-card reveal">
+        <h3>Ideas, builds &amp; discoveries.</h3>
+        <p>Documenting what I learn in the lab, in code, and in engineering technology — complete with images, videos, links, and downloadable documents.</p>
+        <div class="quick-stats">
+          <div class="stat"><strong id="statPostCount">0</strong><small>Published posts</small></div>
+          <div class="stat"><strong id="statTopicCount">0</strong><small>Topics covered</small></div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="articles" aria-label="Blog articles">
+      <div class="controls-bar reveal">
+        <div class="filter-pills" id="categoryPills"></div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Search articles, tags, topics..." aria-label="Search articles">
+        </div>
+      </div>
+
+      <div class="posts-grid" id="postsGrid"></div>
+    </section>
+  </main>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <!-- Article Reader Modal -->
+  <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-modal">
+      <div class="reader-head">
+        <div class="reader-head-meta" id="readerMeta"></div>
+        <button type="button" class="reader-close" id="readerClose" aria-label="Close article">✕ Close</button>
+      </div>
+      <div class="reader-content" id="readerBody"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" aria-label="Image preview">
+    <img id="lightboxImg" src="" alt="Full size preview">
+  </div>
+
+  <!-- Blog Admin Panel (Ctrl + E) -->
+  <div class="admin-overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin-panel">
+      <div class="admin-head">
+        <h2 id="adminTitle">Blog Admin Panel</h2>
+        <button class="admin-close" id="adminClose" type="button" aria-label="Close admin panel">✕</button>
+      </div>
+      <p class="admin-help">Open with Ctrl + E. Connect your web folder once to save uploaded images, videos, documents, and blog data directly into <code>uploads/</code>.</p>
+
+      <form class="admin-login" id="adminLogin">
+        <label>Admin passcode
+          <input id="adminPasscode" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn primary" type="submit">Unlock Blog Admin</button>
+        <div class="admin-status" id="loginStatus" role="status"></div>
+      </form>
+
+      <div class="admin-workspace" id="adminWorkspace">
+        <div class="folder-bar">
+          <div class="folder-status" id="folderStatus">
+            Web Folder: <strong>Not connected</strong> (uploads save to browser storage until connected)
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn primary sm" id="connectFolderBtn">📁 Connect Web Folder</button>
+            <button type="button" class="btn sm" id="syncFolderBtn" style="display:none">Sync Data to Folder</button>
+          </div>
+        </div>
+
+        <div class="admin-body">
+          <form class="admin-editor" id="postForm">
+            <input type="hidden" id="editId">
+            <div class="admin-row">
+              <label>Article Title
+                <input id="pTitle" required placeholder="e.g. Exploring Nanoscale Biosensors">
+              </label>
+              <label>Category
+                <input id="pCategory" required placeholder="e.g. Nanoscience, Electronics, Programming & AI">
+              </label>
+            </div>
+            <div class="admin-row">
+              <label>Date
+                <input id="pDate" required placeholder="e.g. Dec 30, 2026">
+              </label>
+              <label>Read Time
+                <input id="pReadTime" placeholder="e.g. 4 min read">
+              </label>
+            </div>
+            <div class="admin-row">
+              <label>Tags (comma-separated)
+                <input id="pTags" placeholder="Nanoscience, Sensors, Research">
+              </label>
+              <label>Cover Image (upload to web folder or enter path/URL)
+                <div class="inline-add">
+                  <input id="pImage" placeholder="uploads/images/cover.jpg or https://...">
+                  <label class="btn sm" style="margin:0;cursor:pointer">Upload<input type="file" id="coverFileInput" accept="image/*" style="display:none"></label>
+                </div>
+              </label>
+            </div>
+            <label>Short Excerpt
+              <textarea id="pExcerpt" style="min-height:68px" required placeholder="A brief 1–2 sentence summary shown on the blog card."></textarea>
+            </label>
+            <label>Full Article Content (separate paragraphs with a blank line; start a line with "## " for a subheading)
+              <textarea id="pContent" style="min-height:150px" required placeholder="Write your full article here..."></textarea>
+            </label>
+
+            <!-- Gallery Images -->
+            <div class="media-box">
+              <div class="media-box-head">
+                <span class="media-box-title">🖼 Images (saved to uploads/images/)</span>
+                <label class="btn sm" style="margin:0;cursor:pointer">＋ Upload Images<input type="file" id="galleryFilesInput" accept="image/*" multiple style="display:none"></label>
+              </div>
+              <div class="inline-add">
+                <input id="imgUrlInput" placeholder="Image path or URL (e.g. uploads/images/lab.jpg)">
+                <input id="imgCaptionInput" placeholder="Caption (optional)">
+                <button type="button" class="btn sm" id="addImgUrlBtn">Add</button>
+              </div>
+              <div class="attach-list" id="draftImagesList"></div>
+            </div>
+
+            <!-- Videos -->
+            <div class="media-box">
+              <div class="media-box-head">
+                <span class="media-box-title">🎬 Videos (saved to uploads/videos/ or YouTube link)</span>
+                <label class="btn sm" style="margin:0;cursor:pointer">＋ Upload Videos<input type="file" id="videoFilesInput" accept="video/*" multiple style="display:none"></label>
+              </div>
+              <div class="inline-add">
+                <input id="vidUrlInput" placeholder="Video path, MP4 URL, or YouTube link">
+                <input id="vidTitleInput" placeholder="Video title (optional)">
+                <button type="button" class="btn sm" id="addVidUrlBtn">Add</button>
+              </div>
+              <div class="attach-list" id="draftVideosList"></div>
+            </div>
+
+            <!-- Documents -->
+            <div class="media-box">
+              <div class="media-box-head">
+                <span class="media-box-title">📄 Documents (saved to uploads/documents/)</span>
+                <label class="btn sm" style="margin:0;cursor:pointer">＋ Upload Documents<input type="file" id="docFilesInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip" multiple style="display:none"></label>
+              </div>
+              <div class="inline-add">
+                <input id="docUrlInput" placeholder="Document path or URL (e.g. uploads/documents/report.pdf)">
+                <input id="docNameInput" placeholder="Document title (optional)">
+                <button type="button" class="btn sm" id="addDocUrlBtn">Add</button>
+              </div>
+              <div class="attach-list" id="draftDocsList"></div>
+            </div>
+
+            <!-- Links -->
+            <div class="media-box">
+              <div class="media-box-head">
+                <span class="media-box-title">🔗 Links (external resources, repos, references)</span>
+              </div>
+              <div class="inline-add">
+                <input id="linkLabelInput" placeholder="Link label (e.g. GitHub Repository)">
+                <input id="linkUrlInput" type="url" placeholder="https://...">
+                <button type="button" class="btn sm" id="addLinkBtn">＋ Add Link</button>
+              </div>
+              <div class="attach-list" id="draftLinksList"></div>
+            </div>
+
+            <div class="admin-actions">
+              <button class="btn primary" type="submit" id="savePostBtn">＋ Publish Post</button>
+              <button class="btn" type="button" id="cancelEditBtn" style="display:none">Cancel Edit</button>
+            </div>
+          </form>
+
+          <h3 style="font-size:1.05rem;color:var(--cyan);margin-bottom:8px">Published Articles</h3>
+          <div class="admin-records" id="adminRecords"></div>
+
+          <div class="admin-backup-bar">
+            <button type="button" class="btn sm" id="exportBtn">Export Blog JSON</button>
+            <label class="btn sm" style="margin:0;cursor:pointer">Import Blog JSON<input type="file" id="importInput" accept="application/json" style="display:none"></label>
+            <button type="button" class="btn sm admin-danger" id="resetBtn">Reset Sample Posts</button>
+          </div>
+        </div>
+        <div class="admin-status" id="adminStatus" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> P.P.A.S. Rashmika. All rights reserved.</span>
+      <span id="lastUpdated">Last updated: Dec 30, 2026</span>
+    </div>
+  </footer>
+
+  <!-- Loads posts saved in uploads/blog-data.js when opened locally or hosted -->
+  <script src="uploads/blog-data.js"></script>
+  <script>
+    const ADMIN_PASSCODE = '$achintha2004';
+    const STORAGE_KEY = 'ppasBlogDataV2';
+    const IDB_NAME = 'ppasBlogMediaDB';
+    const IDB_STORE = 'files';
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'post-1',
+        title: 'Why Material & Nano Science Technology Excites Me',
+        category: 'Nanoscience',
+        date: 'Dec 30, 2026',
+        readTime: '4 min read',
+        tags: 'Nanoscience, Materials, Sensors',
+        image: '',
+        excerpt: 'A look at how nanoscale structures change material properties and open new possibilities in sensors, electronics, and applied engineering.',
+        content: `When materials are engineered at the nanoscale, their electrical, optical, and mechanical properties can behave very differently from bulk materials. Studying BET (Hons) in Material and Nano Science Technology has shown me how closely physics, chemistry, and practical engineering connect.\n\n## From Theory to Real-World Sensing\nOne of the areas I find most compelling is nanoscale sensing and biosensors. By increasing surface-area-to-volume ratios and tailoring surface chemistry, nanostructured materials can detect tiny physical or chemical changes with remarkable sensitivity.\n\n## What I Plan to Document Here\nI created this blog to share concise technical notes from my coursework, lab experiments, and independent projects—turning complex topics into clear, practical references.`,
+        images: [],
+        videos: [],
+        documents: [],
+        links: []
+      },
+      {
+        id: 'post-2',
+        title: 'Designing the Photon Car: Lessons from a Solar-Powered Prototype',
+        category: 'Electronics',
+        date: 'Dec 22, 2026',
+        readTime: '5 min read',
+        tags: 'Solar Energy, Electronics, CAD',
+        image: '',
+        excerpt: 'Key design trade-offs in weight, solar panel output, and DC motor efficiency while building a lightweight solar-powered model vehicle.',
+        content: `Building a small solar-powered vehicle is one of the best ways to understand energy budgets in real life. Every gram of chassis weight and every bit of friction directly affects whether the model accelerates smoothly or stalls under lower light.\n\n## Balancing Weight and Power\nIn our Photon Car concept, matching the voltage and current curve of compact solar panels to a low-friction DC motor drivetrain was the core engineering challenge. Lightweight frame geometry and clean wiring made a noticeable difference in performance.\n\n## Takeaways for Future Prototypes\nDocumenting each iteration—from CAD sketches to wiring tests—helped isolate bottlenecks early and made troubleshooting much faster.`,
+        images: [],
+        videos: [],
+        documents: [],
+        links: []
+      },
+      {
+        id: 'post-3',
+        title: 'Using Prompt Engineering & Automation in Student Workflows',
+        category: 'Programming & AI',
+        date: 'Dec 15, 2026',
+        readTime: '3 min read',
+        tags: 'AI, Prompt Engineering, Web Dev',
+        image: '',
+        excerpt: 'Practical ways I combine structured prompting, Python scripting, and web tools to speed up research, coding, and technical documentation.',
+        content: `AI tools are most useful when treated like a structured engineering collaborator rather than a black box. Clear context, explicit constraints, and step-by-step verification consistently produce better technical results.\n\n## Practical Daily Uses\nWhether I am debugging C++ and Python code, structuring a web interface, or breaking down unfamiliar theory before exams, writing clear prompts saves time while keeping me in control of the actual learning process.`,
+        images: [],
+        videos: [],
+        documents: [],
+        links: []
+      }
+    ];
+
+    let posts = [];
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let isUnlocked = false;
+    let webDirHandle = null;
+    const blobUrlCache = new Map();
+
+    // Draft attachments while creating/editing a post
+    let draftMedia = { images: [], videos: [], documents: [], links: [] };
+
+    // --- IndexedDB fallback for local uploads when web folder is not connected ---
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbPut(key, file) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(file, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function idbGetUrl(key) {
+      if (blobUrlCache.has(key)) return blobUrlCache.get(key);
+      const db = await openDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(key);
+        req.onsuccess = () => {
+          if (req.result) {
+            const url = URL.createObjectURL(req.result);
+            blobUrlCache.set(key, url);
+            resolve(url);
+          } else {
+            resolve('');
+          }
+        };
+        req.onerror = () => resolve('');
+      });
+    }
+
+    async function resolveMediaUrl(src) {
+      if (!src) return '';
+      if (src.startsWith('idb:')) return await idbGetUrl(src.slice(4));
+      return src;
+    }
+
+    // --- File System Access API: save directly into web folder ---
+    function safeFilename(name) {
+      const clean = String(name || 'file').replace(/[^a-zA-Z0-9._-]/g, '_');
+      return Date.now() + '-' + clean;
+    }
+
+    async function writeFileToWebFolder(subfolder, file) {
+      if (!webDirHandle) return null;
+      const uploadsDir = await webDirHandle.getDirectoryHandle('uploads', { create: true });
+      const targetDir = await uploadsDir.getDirectoryHandle(subfolder, { create: true });
+      const fileName = safeFilename(file.name);
+      const fileHandle = await targetDir.getFileHandle(fileName, { create: true });
+      const writable = await fileHandle.createWritable();
+      await writable.write(file);
+      await writable.close();
+      return `uploads/${subfolder}/${fileName}`;
+    }
+
+    async function syncBlogDataToFolder() {
+      if (!webDirHandle) return false;
+      try {
+        const uploadsDir = await webDirHandle.getDirectoryHandle('uploads', { create: true });
+        const fileHandle = await uploadsDir.getFileHandle('blog-data.js', { create: true });
+        const writable = await fileHandle.createWritable();
+        const payload = { updatedAt: Date.now(), posts };
+        await writable.write(
+          '// Auto-generated blog data saved in your web folder.\n' +
+          'window.BLOG_DATA = ' + JSON.stringify(payload, null, 2) + ';\n'
+        );
+        await writable.close();
+        return true;
+      } catch (err) {
+        setAdminStatus('Could not write uploads/blog-data.js: ' + err.message);
+        return false;
+      }
+    }
+
+    async function storeUploadedFile(subfolder, file) {
+      if (webDirHandle) {
+        try {
+          const relPath = await writeFileToWebFolder(subfolder, file);
+          setAdminStatus(`Saved "${file.name}" to ${relPath}`);
+          return relPath;
+        } catch (err) {
+          setAdminStatus('Folder write failed, falling back to browser storage.');
+        }
+      }
+      const key = `${subfolder}-${safeFilename(file.name)}`;
+      await idbPut(key, file);
+      setAdminStatus(`Saved "${file.name}" in browser storage (connect Web Folder to save into uploads/${subfolder}/).`);
+      return 'idb:' + key;
+    }
+
+    // --- Load & Save Posts ---
+    function normalizePost(p) {
+      return {
+        ...p,
+        images: Array.isArray(p.images) ? p.images : [],
+        videos: Array.isArray(p.videos) ? p.videos : [],
+        documents: Array.isArray(p.documents) ? p.documents : [],
+        links: Array.isArray(p.links) ? p.links : []
+      };
+    }
+
+    function loadInitialPosts() {
+      let localPayload = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) localPayload = JSON.parse(raw);
+      } catch (e) {}
+
+      const filePayload = (window.BLOG_DATA && Array.isArray(window.BLOG_DATA.posts))
+        ? window.BLOG_DATA
+        : (Array.isArray(window.BLOG_DATA) ? { updatedAt: 1, posts: window.BLOG_DATA } : null);
+
+      if (filePayload && (!localPayload || (filePayload.updatedAt || 0) >= (localPayload.updatedAt || 0))) {
+        return filePayload.posts.map(normalizePost);
+      }
+      if (localPayload && Array.isArray(localPayload.posts)) {
+        return localPayload.posts.map(normalizePost);
+      }
+      return DEFAULT_POSTS.map(normalizePost);
+    }
+
+    async function savePosts() {
+      const payload = { updatedAt: Date.now(), posts };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      const d = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      document.getElementById('lastUpdated').textContent = 'Last updated: ' + d;
+      if (webDirHandle) {
+        await syncBlogDataToFolder();
+      }
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return '';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    function getYouTubeEmbed(url) {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes('youtu.be')) return 'https://www.youtube.com/embed/' + u.pathname.slice(1);
+        if (u.hostname.includes('youtube.com')) {
+          const v = u.searchParams.get('v');
+          if (v) return 'https://www.youtube.com/embed/' + v;
+          if (u.pathname.startsWith('/embed/')) return url;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function renderArticleHtml(text) {
+      const blocks = String(text || '').split(/\n\s*\n/);
+      return blocks.map(b => {
+        const trimmed = b.trim();
+        if (!trimmed) return '';
+        if (trimmed.startsWith('## ')) return `<h3>${esc(trimmed.slice(3))}</h3>`;
+        return `<p>${esc(trimmed).replace(/\n/g, '<br>')}</p>`;
+      }).join('');
+    }
+
+    // --- Render Blog Grid ---
+    function renderCategories() {
+      const cats = ['All', ...Array.from(new Set(posts.map(p => p.category).filter(Boolean)))];
+      if (!cats.includes(activeCategory)) activeCategory = 'All';
+      document.getElementById('categoryPills').innerHTML = cats.map(c =>
+        `<button type="button" class="pill${c === activeCategory ? ' active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`
+      ).join('');
+      document.getElementById('statPostCount').textContent = posts.length;
+      document.getElementById('statTopicCount').textContent = Math.max(0, cats.length - 1);
+    }
+
+    async function renderPosts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = posts.filter(p => {
+        const catOk = activeCategory === 'All' || p.category === activeCategory;
+        const text = `${p.title} ${p.category} ${p.excerpt} ${p.tags} ${p.content}`.toLowerCase();
+        return catOk && (!q || text.includes(q));
+      });
+
+      const grid = document.getElementById('postsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No articles match your current filter. Try clearing the search or selecting another topic.</div>`;
+        return;
+      }
+
+      const cards = await Promise.all(filtered.map(async p => {
+        const coverSrc = await resolveMediaUrl(p.image);
+        const tagsHtml = (p.tags || '').split(',').map(t => t.trim()).filter(Boolean)
+          .map(t => `<span class="tag">${esc(t)}</span>`).join('');
+        const badges = [];
+        if (p.images.length) badges.push(`🖼 ${p.images.length} image${p.images.length > 1 ? 's' : ''}`);
+        if (p.videos.length) badges.push(`🎬 ${p.videos.length} video${p.videos.length > 1 ? 's' : ''}`);
+        if (p.documents.length) badges.push(`📄 ${p.documents.length} doc${p.documents.length > 1 ? 's' : ''}`);
+        if (p.links.length) badges.push(`🔗 ${p.links.length} link${p.links.length > 1 ? 's' : ''}`);
+        const badgesHtml = badges.length
+          ? `<div class="media-badges">${badges.map(b => `<span class="media-badge">${b}</span>`).join('')}</div>`
+          : '';
+        const coverHtml = coverSrc
+          ? `<img class="post-cover" src="${esc(coverSrc)}" alt="${esc(p.title)}" loading="lazy">`
+          : `<div class="post-cover-placeholder"></div>`;
+
+        return `
+          <article class="post-card">
+            ${coverHtml}
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="post-cat">${esc(p.category)}</span>
+                <time>${esc(p.date)}</time>
+              </div>
+              <h2>${esc(p.title)}</h2>
+              <p class="post-excerpt">${esc(p.excerpt)}</p>
+              ${tagsHtml ? `<div class="post-tags">${tagsHtml}</div>` : ''}
+              ${badgesHtml}
+              <div class="post-footer">
+                <span class="read-time">${esc(p.readTime || '3 min read')}</span>
+                <button type="button" class="read-btn" data-open="${esc(p.id)}">Read article →</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }));
+
+      grid.innerHTML = cards.join('');
+    }
+
+    // --- Article Reader Modal ---
+    async function openReader(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+
+      const coverSrc = await resolveMediaUrl(post.image);
+      const tagsHtml = (post.tags || '').split(',').map(t => t.trim()).filter(Boolean)
+        .map(t => `<span class="tag">${esc(t)}</span>`).join('');
+
+      let galleryHtml = '';
+      if (post.images.length) {
+        const items = await Promise.all(post.images.map(async img => {
+          const url = await resolveMediaUrl(img.url);
+          return `<figure><img src="${esc(url)}" alt="${esc(img.caption || img.name || 'Article image')}" data-zoom="${esc(url)}">${img.caption ? `<figcaption>${esc(img.caption)}</figcaption>` : ''}</figure>`;
+        }));
+        galleryHtml = `<div class="reader-section"><div class="reader-section-title">Images</div><div class="reader-gallery">${items.join('')}</div></div>`;
+      }
+
+      let videosHtml = '';
+      if (post.videos.length) {
+        const items = await Promise.all(post.videos.map(async v => {
+          const yt = getYouTubeEmbed(v.url);
+          if (yt) {
+            return `<div class="video-card"><iframe src="${esc(yt)}" allowfullscreen loading="lazy" title="${esc(v.title || 'Video')}"></iframe>${v.title ? `<div class="video-label">${esc(v.title)}</div>` : ''}</div>`;
+          }
+          const url = await resolveMediaUrl(v.url);
+          return `<div class="video-card"><video controls preload="metadata" src="${esc(url)}"></video>${v.title ? `<div class="video-label">${esc(v.title)}</div>` : ''}</div>`;
+        }));
+        videosHtml = `<div class="reader-section"><div class="reader-section-title">Videos</div><div class="reader-videos">${items.join('')}</div></div>`;
+      }
+
+      let docsHtml = '';
+      if (post.documents.length) {
+        const items = await Promise.all(post.documents.map(async d => {
+          const url = await resolveMediaUrl(d.url);
+          const name = d.name || d.url.split('/').pop() || 'Document';
+          return `
+            <div class="doc-card">
+              <div class="doc-info">
+                <div class="doc-icon">📄</div>
+                <div style="min-width:0">
+                  <div class="doc-name">${esc(name)}</div>
+                  <div class="doc-sub">${esc(d.size || (d.url.startsWith('idb:') ? 'Saved in browser storage' : d.url))}</div>
+                </div>
+              </div>
+              <div class="doc-actions">
+                <a class="btn sm" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                <a class="btn primary sm" href="${esc(url)}" download="${esc(name)}">Download</a>
+              </div>
+            </div>
+          `;
+        }));
+        docsHtml = `<div class="reader-section"><div class="reader-section-title">Documents</div><div class="reader-docs">${items.join('')}</div></div>`;
+      }
+
+      let linksHtml = '';
+      if (post.links.length) {
+        const items = post.links.map(l =>
+          `<a class="link-chip" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(l.label || l.url)} ↗</a>`
+        );
+        linksHtml = `<div class="reader-section"><div class="reader-section-title">Links &amp; Resources</div><div class="reader-links">${items.join('')}</div></div>`;
+      }
+
+      document.getElementById('readerMeta').innerHTML = `
+        <span class="post-cat">${esc(post.category)}</span>
+        <span>·</span>
+        <span>${esc(post.date)}</span>
+        <span>·</span>
+        <span>${esc(post.readTime || '3 min read')}</span>
+      `;
+      document.getElementById('readerBody').innerHTML = `
+        ${coverSrc ? `<img class="reader-cover" src="${esc(coverSrc)}" alt="${esc(post.title)}">` : ''}
+        <h1 id="readerTitle">${esc(post.title)}</h1>
+        ${tagsHtml ? `<div class="post-tags">${tagsHtml}</div>` : ''}
+        <div class="reader-article">${renderArticleHtml(post.content)}</div>
+        ${galleryHtml}${videosHtml}${docsHtml}${linksHtml}
+      `;
+      document.getElementById('readerOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReader() {
+      document.getElementById('readerOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Lightbox zoom for gallery images
+    document.getElementById('readerBody').addEventListener('click', e => {
+      const img = e.target.closest('img[data-zoom]');
+      if (!img) return;
+      document.getElementById('lightboxImg').src = img.dataset.zoom;
+      document.getElementById('lightbox').classList.add('open');
+    });
+    document.getElementById('lightbox').addEventListener('click', () => {
+      document.getElementById('lightbox').classList.remove('open');
+    });
+
+    // Main UI events
+    document.getElementById('categoryPills').addEventListener('click', e => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      renderCategories();
+      renderPosts();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderPosts();
+    });
+
+    document.getElementById('postsGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-open]');
+      if (btn) openReader(btn.dataset.open);
+    });
+
+    document.getElementById('readerClose').addEventListener('click', closeReader);
+    document.getElementById('readerOverlay').addEventListener('click', e => {
+      if (e.target.id === 'readerOverlay') closeReader();
+    });
+
+    // Mobile Nav
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Back to top
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backBtn.classList.toggle('show', window.scrollY > 360);
+    }, { passive: true });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Reveal observer
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // --- Admin Panel (Ctrl + E) ---
+    const adminOverlay = document.getElementById('adminOverlay');
+    const adminLogin = document.getElementById('adminLogin');
+    const adminWorkspace = document.getElementById('adminWorkspace');
+    const adminStatus = document.getElementById('adminStatus');
+
+    function setAdminStatus(msg) { adminStatus.textContent = msg; }
+
+    async function renderDraftAttachments() {
+      // Images
+      const imgList = document.getElementById('draftImagesList');
+      const imgRows = await Promise.all(draftMedia.images.map(async (item, idx) => {
+        const src = await resolveMediaUrl(item.url);
+        return `
+          <div class="attach-item">
+            <div class="attach-item-left">
+              <img class="attach-thumb" src="${esc(src)}" alt="">
+              <div class="attach-meta"><strong>${esc(item.caption || item.name || 'Image')}</strong><small>${esc(item.url)}</small></div>
+            </div>
+            <button type="button" class="btn sm admin-danger" data-rm-type="images" data-rm-idx="${idx}">Remove</button>
+          </div>`;
+      }));
+      imgList.innerHTML = imgRows.join('');
+
+      // Videos
+      document.getElementById('draftVideosList').innerHTML = draftMedia.videos.map((item, idx) => `
+        <div class="attach-item">
+          <div class="attach-item-left">
+            <span>🎬</span>
+            <div class="attach-meta"><strong>${esc(item.title || item.name || 'Video')}</strong><small>${esc(item.url)}</small></div>
+          </div>
+          <button type="button" class="btn sm admin-danger" data-rm-type="videos" data-rm-idx="${idx}">Remove</button>
+        </div>`).join('');
+
+      // Documents
+      document.getElementById('draftDocsList').innerHTML = draftMedia.documents.map((item, idx) => `
+        <div class="attach-item">
+          <div class="attach-item-left">
+            <span>📄</span>
+            <div class="attach-meta"><strong>${esc(item.name || 'Document')}</strong><small>${esc(item.url)}${item.size ? ' · ' + esc(item.size) : ''}</small></div>
+          </div>
+          <button type="button" class="btn sm admin-danger" data-rm-type="documents" data-rm-idx="${idx}">Remove</button>
+        </div>`).join('');
+
+      // Links
+      document.getElementById('draftLinksList').innerHTML = draftMedia.links.map((item, idx) => `
+        <div class="attach-item">
+          <div class="attach-item-left">
+            <span>🔗</span>
+            <div class="attach-meta"><strong>${esc(item.label || item.url)}</strong><small>${esc(item.url)}</small></div>
+          </div>
+          <button type="button" class="btn sm admin-danger" data-rm-type="links" data-rm-idx="${idx}">Remove</button>
+        </div>`).join('');
+    }
+
+    document.getElementById('postForm').addEventListener('click', e => {
+      const btn = e.target.closest('[data-rm-type]');
+      if (!btn) return;
+      draftMedia[btn.dataset.rmType].splice(Number(btn.dataset.rmIdx), 1);
+      renderDraftAttachments();
+    });
+
+    // Connect Web Folder
+    document.getElementById('connectFolderBtn').addEventListener('click', async () => {
+      if (!window.showDirectoryPicker) {
+        setAdminStatus('Your browser does not support direct folder access. Use Chrome or Edge to save files directly to your web folder.');
+        return;
+      }
+      try {
+        webDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        const st = document.getElementById('folderStatus');
+        st.classList.add('connected');
+        st.innerHTML = `Web Folder: <strong>Connected (${esc(webDirHandle.name)})</strong> — saving files into <code>uploads/</code>`;
+        document.getElementById('syncFolderBtn').style.display = 'inline-flex';
+        await syncBlogDataToFolder();
+        setAdminStatus(`Connected to "${webDirHandle.name}". Uploaded images, videos, and documents will save into uploads/.`);
+      } catch (err) {
+        if (err.name !== 'AbortError') setAdminStatus('Folder connection cancelled or blocked.');
+      }
+    });
+
+    document.getElementById('syncFolderBtn').addEventListener('click', async () => {
+      if (await syncBlogDataToFolder()) setAdminStatus('Synced uploads/blog-data.js to your web folder.');
+    });
+
+    // File uploaders
+    document.getElementById('coverFileInput').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('pImage').value = await storeUploadedFile('images', file);
+      e.target.value = '';
+    });
+
+    document.getElementById('galleryFilesInput').addEventListener('change', async e => {
+      for (const file of Array.from(e.target.files)) {
+        const url = await storeUploadedFile('images', file);
+        draftMedia.images.push({ name: file.name, caption: '', url });
+      }
+      e.target.value = '';
+      renderDraftAttachments();
+    });
+
+    document.getElementById('addImgUrlBtn').addEventListener('click', () => {
+      const url = document.getElementById('imgUrlInput').value.trim();
+      if (!url) return;
+      draftMedia.images.push({ name: url.split('/').pop(), caption: document.getElementById('imgCaptionInput').value.trim(), url });
+      document.getElementById('imgUrlInput').value = '';
+      document.getElementById('imgCaptionInput').value = '';
+      renderDraftAttachments();
+    });
+
+    document.getElementById('videoFilesInput').addEventListener('change', async e => {
+      for (const file of Array.from(e.target.files)) {
+        const url = await storeUploadedFile('videos', file);
+        draftMedia.videos.push({ name: file.name, title: file.name.replace(/\.[^.]+$/, ''), url });
+      }
+      e.target.value = '';
+      renderDraftAttachments();
+    });
+
+    document.getElementById('addVidUrlBtn').addEventListener('click', () => {
+      const url = document.getElementById('vidUrlInput').value.trim();
+      if (!url) return;
+      draftMedia.videos.push({ name: url, title: document.getElementById('vidTitleInput').value.trim(), url });
+      document.getElementById('vidUrlInput').value = '';
+      document.getElementById('vidTitleInput').value = '';
+      renderDraftAttachments();
+    });
+
+    document.getElementById('docFilesInput').addEventListener('change', async e => {
+      for (const file of Array.from(e.target.files)) {
+        const url = await storeUploadedFile('documents', file);
+        draftMedia.documents.push({ name: file.name, size: formatBytes(file.size), url });
+      }
+      e.target.value = '';
+      renderDraftAttachments();
+    });
+
+    document.getElementById('addDocUrlBtn').addEventListener('click', () => {
+      const url = document.getElementById('docUrlInput').value.trim();
+      if (!url) return;
+      const name = document.getElementById('docNameInput').value.trim() || url.split('/').pop() || 'Document';
+      draftMedia.documents.push({ name, size: '', url });
+      document.getElementById('docUrlInput').value = '';
+      document.getElementById('docNameInput').value = '';
+      renderDraftAttachments();
+    });
+
+    document.getElementById('addLinkBtn').addEventListener('click', () => {
+      const url = document.getElementById('linkUrlInput').value.trim();
+      if (!url) return;
+      const label = document.getElementById('linkLabelInput').value.trim() || url;
+      draftMedia.links.push({ label, url });
+      document.getElementById('linkLabelInput').value = '';
+      document.getElementById('linkUrlInput').value = '';
+      renderDraftAttachments();
+    });
+
+    function renderAdminList() {
+      const list = document.getElementById('adminRecords');
+      if (!posts.length) {
+        list.innerHTML = `<div class="empty-state" style="padding:20px">No posts yet. Use the form above to publish your first article.</div>`;
+        return;
+      }
+      list.innerHTML = posts.map(p => `
+        <div class="admin-record">
+          <div>
+            <strong>${esc(p.title)}</strong>
+            <small>${esc(p.category)} · ${esc(p.date)} · ${p.images.length} img · ${p.videos.length} vid · ${p.documents.length} doc · ${p.links.length} link</small>
+          </div>
+          <div class="admin-record-actions">
+            <button type="button" data-edit="${esc(p.id)}">Edit</button>
+            <button type="button" class="admin-danger" data-del="${esc(p.id)}">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetForm() {
+      document.getElementById('postForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('savePostBtn').textContent = '＋ Publish Post';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      document.getElementById('pDate').value = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      draftMedia = { images: [], videos: [], documents: [], links: [] };
+      renderDraftAttachments();
+    }
+
+    function openAdmin() {
+      adminOverlay.classList.add('open');
+      if (isUnlocked) renderAdminList();
+      else document.getElementById('adminPasscode').focus();
+    }
+
+    function closeAdmin() { adminOverlay.classList.remove('open'); }
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        openAdmin();
+      } else if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('open');
+        closeReader();
+        closeAdmin();
+      }
+    });
+
+    document.getElementById('adminClose').addEventListener('click', closeAdmin);
+    adminOverlay.addEventListener('click', e => { if (e.target === adminOverlay) closeAdmin(); });
+
+    adminLogin.addEventListener('submit', e => {
+      e.preventDefault();
+      if (document.getElementById('adminPasscode').value === ADMIN_PASSCODE) {
+        isUnlocked = true;
+        adminLogin.style.display = 'none';
+        adminWorkspace.classList.add('unlocked');
+        resetForm();
+        renderAdminList();
+      } else {
+        document.getElementById('loginStatus').textContent = 'Incorrect passcode.';
+      }
+    });
+
+    document.getElementById('postForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const editId = document.getElementById('editId').value;
+      const item = normalizePost({
+        id: editId || 'post-' + Date.now(),
+        title: document.getElementById('pTitle').value.trim(),
+        category: document.getElementById('pCategory').value.trim(),
+        date: document.getElementById('pDate').value.trim(),
+        readTime: document.getElementById('pReadTime').value.trim() || '3 min read',
+        tags: document.getElementById('pTags').value.trim(),
+        image: document.getElementById('pImage').value.trim(),
+        excerpt: document.getElementById('pExcerpt').value.trim(),
+        content: document.getElementById('pContent').value.trim(),
+        images: JSON.parse(JSON.stringify(draftMedia.images)),
+        videos: JSON.parse(JSON.stringify(draftMedia.videos)),
+        documents: JSON.parse(JSON.stringify(draftMedia.documents)),
+        links: JSON.parse(JSON.stringify(draftMedia.links))
+      });
+      if (editId) {
+        posts = posts.map(p => p.id === editId ? item : p);
+        setAdminStatus(webDirHandle ? 'Post updated and synced to web folder.' : 'Post updated.');
+      } else {
+        posts.unshift(item);
+        setAdminStatus(webDirHandle ? 'New post published and synced to web folder.' : 'New post published.');
+      }
+      await savePosts();
+      renderCategories();
+      await renderPosts();
+      renderAdminList();
+      resetForm();
+    });
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+    document.getElementById('adminRecords').addEventListener('click', async e => {
+      const editBtn = e.target.closest('[data-edit]');
+      const delBtn = e.target.closest('[data-del]');
+      if (editBtn) {
+        const p = posts.find(x => x.id === editBtn.dataset.edit);
+        if (!p) return;
+        document.getElementById('editId').value = p.id;
+        document.getElementById('pTitle').value = p.title;
+        document.getElementById('pCategory').value = p.category;
+        document.getElementById('pDate').value = p.date;
+        document.getElementById('pReadTime').value = p.readTime || '';
+        document.getElementById('pTags').value = p.tags || '';
+        document.getElementById('pImage').value = p.image || '';
+        document.getElementById('pExcerpt').value = p.excerpt;
+        document.getElementById('pContent').value = p.content;
+        draftMedia = {
+          images: JSON.parse(JSON.stringify(p.images || [])),
+          videos: JSON.parse(JSON.stringify(p.videos || [])),
+          documents: JSON.parse(JSON.stringify(p.documents || [])),
+          links: JSON.parse(JSON.stringify(p.links || []))
+        };
+        document.getElementById('savePostBtn').textContent = 'Update Post';
+        document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+        await renderDraftAttachments();
+      } else if (delBtn) {
+        posts = posts.filter(x => x.id !== delBtn.dataset.del);
+        await savePosts();
+        renderCategories();
+        await renderPosts();
+        renderAdminList();
+        setAdminStatus('Post deleted.');
+      }
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(posts, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ppas-blog-backup.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById('importInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const data = JSON.parse(reader.result);
+          const arr = Array.isArray(data) ? data : data.posts;
+          if (!Array.isArray(arr)) throw new Error();
+          posts = arr.map(normalizePost);
+          await savePosts();
+          renderCategories();
+          await renderPosts();
+          renderAdminList();
+          setAdminStatus('Blog posts imported.');
+        } catch {
+          setAdminStatus('Invalid JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', async () => {
+      posts = DEFAULT_POSTS.map(normalizePost);
+      await savePosts();
+      renderCategories();
+      await renderPosts();
+      renderAdminList();
+      setAdminStatus('Sample posts restored.');
+    });
+
+    // Initial load
+    posts = loadInitialPosts();
+    renderCategories();
+    renderPosts();
+  </script>
+</body>
+</html>
