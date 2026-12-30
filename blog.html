@@ -309,7 +309,7 @@
         <h2 id="adminTitle">Blog Admin Panel</h2>
         <button class="admin-close" id="adminClose" type="button" aria-label="Close admin panel">✕</button>
       </div>
-      <p class="admin-help">Open with Ctrl + E. Connect your web folder once to save uploaded images, videos, documents, and blog data directly into <code>uploads/</code>.</p>
+      <p class="admin-help">Open with Ctrl + E. Connect your web folder or link <code>blog.html</code> once so every article, edit, deletion, and social card saves as a permanent hard copy inside <code>blog.html</code>.</p>
 
       <form class="admin-login" id="adminLogin">
         <label>Admin passcode
@@ -322,11 +322,13 @@
       <div class="admin-workspace" id="adminWorkspace">
         <div class="folder-bar">
           <div class="folder-status" id="folderStatus">
-            Web Folder: <strong>Not connected</strong> (uploads save to browser storage until connected)
+            Hard Copy (<code>blog.html</code>): <strong>Not connected</strong> — connect Web Folder or link <code>blog.html</code> to auto-save inside the HTML file.
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button type="button" class="btn primary sm" id="connectFolderBtn">📁 Connect Web Folder</button>
-            <button type="button" class="btn sm" id="syncFolderBtn" style="display:none">Sync Data to Folder</button>
+            <button type="button" class="btn sm" id="linkBlogHtmlBtn">💾 Link blog.html</button>
+            <button type="button" class="btn sm" id="syncFolderBtn" style="display:none">Save to blog.html</button>
+            <button type="button" class="btn sm" id="downloadBlogHtmlBtn">⬇ Download blog.html</button>
           </div>
         </div>
 
@@ -467,6 +469,9 @@
     </div>
   </footer>
 
+  <!-- EMBEDDED_BLOG_DATA_START -->
+  <script id="embedded-blog-data" type="application/json">{}</script>
+  <!-- EMBEDDED_BLOG_DATA_END -->
   <!-- Loads posts saved in uploads/blog-data.js when opened locally or hosted -->
   <script src="uploads/blog-data.js"></script>
   <script>
@@ -596,23 +601,253 @@
       return `uploads/${subfolder}/${fileName}`;
     }
 
-    async function syncBlogDataToFolder() {
-      if (!webDirHandle) return false;
+    const BLOG_EMBED_START = '<!-- EMBEDDED_BLOG_DATA_START -->';
+    const BLOG_EMBED_END = '<!-- EMBEDDED_BLOG_DATA_END -->';
+    const BLOG_HANDLE_DB = 'ppasBlogHandleDB';
+    const BLOG_HANDLE_STORE = 'handles';
+
+    let blogHtmlHandle = null;
+    let pendingDirHandle = null;
+    let pendingHtmlHandle = null;
+    let isWritingBlogHtml = false;
+    let queuedBlogHtmlWrite = false;
+    let lastBlogSavedTime = '';
+
+    function openBlogHandleDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+        const req = indexedDB.open(BLOG_HANDLE_DB, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(BLOG_HANDLE_STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveBlogHandle(key, handle) {
       try {
-        const uploadsDir = await webDirHandle.getDirectoryHandle('uploads', { create: true });
-        const fileHandle = await uploadsDir.getFileHandle('blog-data.js', { create: true });
-        const writable = await fileHandle.createWritable();
-        const payload = { updatedAt: Date.now(), posts, socials };
-        await writable.write(
-          '// Auto-generated blog data saved in your web folder.\n' +
-          'window.BLOG_DATA = ' + JSON.stringify(payload, null, 2) + ';\n'
-        );
-        await writable.close();
-        return true;
-      } catch (err) {
-        setAdminStatus('Could not write uploads/blog-data.js: ' + err.message);
-        return false;
+        const db = await openBlogHandleDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(BLOG_HANDLE_STORE, 'readwrite');
+          tx.objectStore(BLOG_HANDLE_STORE).put(handle, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    async function getBlogHandle(key) {
+      try {
+        const db = await openBlogHandleDB();
+        return await new Promise(resolve => {
+          const tx = db.transaction(BLOG_HANDLE_STORE, 'readonly');
+          const req = tx.objectStore(BLOG_HANDLE_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
       }
+    }
+
+    function readEmbeddedBlogData() {
+      try {
+        const el = document.getElementById('embedded-blog-data');
+        if (!el || !el.textContent.trim()) return null;
+        const parsed = JSON.parse(el.textContent);
+        return (parsed && typeof parsed === 'object' && (Array.isArray(parsed.posts) || Array.isArray(parsed.socials))) ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildBlogHardCopyPayload(ts) {
+      return { updatedAt: ts || Date.now(), posts, socials };
+    }
+
+    function serializeBlogPayload(payload) {
+      return JSON.stringify(payload, null, 2).replace(/</g, '\\u003c');
+    }
+
+    function syncEmbeddedBlogDom(payload) {
+      const el = document.getElementById('embedded-blog-data');
+      if (el) el.textContent = serializeBlogPayload(payload);
+    }
+
+    function buildUpdatedBlogHtmlFromSource(sourceHtml, payload) {
+      const startIdx = sourceHtml.indexOf(BLOG_EMBED_START);
+      const endIdx = sourceHtml.indexOf(BLOG_EMBED_END);
+      if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return null;
+      const replacement = BLOG_EMBED_START + '\n  <script id="embedded-blog-data" type="application/json">\n' + serializeBlogPayload(payload) + '\n  <' + '/script>\n  ' + BLOG_EMBED_END;
+      return sourceHtml.slice(0, startIdx) + replacement + sourceHtml.slice(endIdx + BLOG_EMBED_END.length);
+    }
+
+    function buildUpdatedBlogHtmlSnapshot(payload) {
+      syncEmbeddedBlogDom(payload);
+      const clone = document.documentElement.cloneNode(true);
+      const ov = clone.querySelector('#adminOverlay'); if (ov) ov.classList.remove('open');
+      const ro = clone.querySelector('#readerOverlay'); if (ro) ro.classList.remove('open');
+      const lb = clone.querySelector('#lightbox'); if (lb) lb.classList.remove('open');
+      const ws = clone.querySelector('#adminWorkspace'); if (ws) ws.classList.remove('unlocked');
+      const lg = clone.querySelector('#adminLogin'); if (lg) lg.removeAttribute('style');
+      const pw = clone.querySelector('#adminPasscode'); if (pw) { pw.value = ''; pw.removeAttribute('value'); }
+      const st = clone.querySelector('#adminStatus'); if (st) st.textContent = '';
+      const ls = clone.querySelector('#loginStatus'); if (ls) ls.textContent = '';
+      const fs = clone.querySelector('#folderStatus');
+      if (fs) {
+        fs.className = 'folder-status';
+        fs.innerHTML = 'Hard Copy (<code>blog.html</code>): <strong>Not connected</strong> — connect Web Folder or link <code>blog.html</code> to auto-save inside the HTML file.';
+      }
+      const sb = clone.querySelector('#syncFolderBtn'); if (sb) sb.style.display = 'none';
+      const em = clone.querySelector('#embedded-blog-data');
+      if (em) em.textContent = '\n' + serializeBlogPayload(payload) + '\n  ';
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    function updateBlogSyncBar() {
+      const st = document.getElementById('folderStatus');
+      const syncBtn = document.getElementById('syncFolderBtn');
+      const folderBtn = document.getElementById('connectFolderBtn');
+      const linkBtn = document.getElementById('linkBlogHtmlBtn');
+      if (!st) return;
+      const savedNote = lastBlogSavedTime ? ' · saved at ' + lastBlogSavedTime : '';
+      if (webDirHandle) {
+        st.className = 'folder-status connected';
+        st.innerHTML = 'Web Folder &amp; Hard Copy (<code>' + esc(webDirHandle.name) + '/blog.html</code>): <strong>Connected &amp; Auto-Saving ✓</strong>' + savedNote;
+        if (syncBtn) syncBtn.style.display = 'inline-flex';
+        if (folderBtn) folderBtn.textContent = '📁 Change Folder';
+        if (linkBtn) linkBtn.textContent = '💾 Link blog.html';
+      } else if (blogHtmlHandle) {
+        st.className = 'folder-status connected';
+        st.innerHTML = 'Hard Copy (<code>' + esc(blogHtmlHandle.name) + '</code>): <strong>Connected &amp; Auto-Saving ✓</strong>' + savedNote;
+        if (syncBtn) syncBtn.style.display = 'inline-flex';
+        if (linkBtn) linkBtn.textContent = '💾 Change blog.html';
+      } else if (pendingDirHandle || pendingHtmlHandle) {
+        st.className = 'folder-status';
+        const label = pendingDirHandle ? pendingDirHandle.name + '/blog.html' : pendingHtmlHandle.name;
+        st.innerHTML = 'Hard Copy (<code>' + esc(label) + '</code>): <strong>Click Reconnect</strong> to resume auto-saving into <code>blog.html</code>.';
+        if (syncBtn) syncBtn.style.display = 'none';
+        if (pendingDirHandle && folderBtn) folderBtn.textContent = '🔄 Reconnect Folder';
+        if (pendingHtmlHandle && linkBtn) linkBtn.textContent = '🔄 Reconnect blog.html';
+      } else {
+        st.className = 'folder-status';
+        st.innerHTML = 'Hard Copy (<code>blog.html</code>): <strong>Not connected</strong> — connect Web Folder or link <code>blog.html</code> to auto-save inside the HTML file.';
+        if (syncBtn) syncBtn.style.display = 'none';
+        if (folderBtn) folderBtn.textContent = '📁 Connect Web Folder';
+        if (linkBtn) linkBtn.textContent = '💾 Link blog.html';
+      }
+    }
+
+    async function writeHardCopyToBlogHtml(payload) {
+      let targetHandle = blogHtmlHandle;
+      if (!targetHandle && webDirHandle) {
+        try {
+          targetHandle = await webDirHandle.getFileHandle('blog.html', { create: false });
+        } catch (e) {
+          targetHandle = null;
+        }
+      }
+      if (!targetHandle) return false;
+      const file = await targetHandle.getFile();
+      const sourceHtml = await file.text();
+      const updatedHtml = buildUpdatedBlogHtmlFromSource(sourceHtml, payload);
+      if (!updatedHtml) return false;
+      const writable = await targetHandle.createWritable();
+      await writable.write(updatedHtml);
+      await writable.close();
+      return true;
+    }
+
+    async function syncBlogDataToFolder(ts) {
+      if (!webDirHandle && !blogHtmlHandle) return false;
+      if (isWritingBlogHtml) { queuedBlogHtmlWrite = true; return true; }
+      isWritingBlogHtml = true;
+      const payload = buildBlogHardCopyPayload(ts);
+      syncEmbeddedBlogDom(payload);
+      try {
+        let wroteHtml = false;
+        if (webDirHandle) {
+          const uploadsDir = await webDirHandle.getDirectoryHandle('uploads', { create: true });
+          const fileHandle = await uploadsDir.getFileHandle('blog-data.js', { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(
+            '// Auto-generated blog data saved in your web folder.\n' +
+            'window.BLOG_DATA = ' + JSON.stringify(payload, null, 2) + ';\n'
+          );
+          await writable.close();
+        }
+        wroteHtml = await writeHardCopyToBlogHtml(payload);
+        lastBlogSavedTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        updateBlogSyncBar();
+        return wroteHtml || !!webDirHandle;
+      } catch (err) {
+        setAdminStatus('Could not save hard copy to blog.html: ' + err.message);
+        return false;
+      } finally {
+        isWritingBlogHtml = false;
+        if (queuedBlogHtmlWrite) {
+          queuedBlogHtmlWrite = false;
+          syncBlogDataToFolder();
+        }
+      }
+    }
+
+    async function restoreSavedBlogHandles() {
+      if (!webDirHandle && window.showDirectoryPicker) {
+        const savedDir = await getBlogHandle('webDir');
+        if (savedDir) {
+          try {
+            if (await savedDir.queryPermission({ mode: 'readwrite' }) === 'granted') {
+              webDirHandle = savedDir;
+              pendingDirHandle = null;
+            } else {
+              pendingDirHandle = savedDir;
+            }
+          } catch (e) { pendingDirHandle = null; }
+        }
+      }
+      if (!webDirHandle && !blogHtmlHandle && window.showOpenFilePicker) {
+        const savedHtml = await getBlogHandle('blogHtml');
+        if (savedHtml) {
+          try {
+            if (await savedHtml.queryPermission({ mode: 'readwrite' }) === 'granted') {
+              blogHtmlHandle = savedHtml;
+              pendingHtmlHandle = null;
+            } else {
+              pendingHtmlHandle = savedHtml;
+            }
+          } catch (e) { pendingHtmlHandle = null; }
+        }
+      }
+      updateBlogSyncBar();
+    }
+
+    async function downloadUpdatedBlogHtml() {
+      const payload = buildBlogHardCopyPayload(Date.now());
+      let updatedHtml = null;
+      let targetHandle = blogHtmlHandle;
+      if (!targetHandle && webDirHandle) {
+        try { targetHandle = await webDirHandle.getFileHandle('blog.html', { create: false }); } catch (e) {}
+      }
+      if (targetHandle) {
+        try {
+          const src = await (await targetHandle.getFile()).text();
+          updatedHtml = buildUpdatedBlogHtmlFromSource(src, payload);
+        } catch (e) {}
+      }
+      if (!updatedHtml && location.protocol !== 'file:') {
+        try {
+          const resp = await fetch(location.href, { cache: 'no-store' });
+          if (resp.ok) updatedHtml = buildUpdatedBlogHtmlFromSource(await resp.text(), payload);
+        } catch (e) {}
+      }
+      if (!updatedHtml) updatedHtml = buildUpdatedBlogHtmlSnapshot(payload);
+      const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'blog.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setAdminStatus('Downloaded updated blog.html with all posts and social cards baked in. Replace your existing blog.html with it.');
     }
 
     async function storeUploadedFile(subfolder, file) {
@@ -649,26 +884,31 @@
         if (raw) localPayload = JSON.parse(raw);
       } catch (e) {}
 
+      const embeddedPayload = readEmbeddedBlogData();
       const filePayload = (window.BLOG_DATA && Array.isArray(window.BLOG_DATA.posts))
         ? window.BLOG_DATA
         : (Array.isArray(window.BLOG_DATA) ? { updatedAt: 1, posts: window.BLOG_DATA } : null);
 
-      if (filePayload && (!localPayload || (filePayload.updatedAt || 0) >= (localPayload.updatedAt || 0))) {
-        return filePayload.posts.map(normalizePost);
-      }
-      if (localPayload && Array.isArray(localPayload.posts)) {
-        return localPayload.posts.map(normalizePost);
+      const candidates = [];
+      if (embeddedPayload && Array.isArray(embeddedPayload.posts)) candidates.push({ ts: embeddedPayload.updatedAt || 1, posts: embeddedPayload.posts });
+      if (filePayload && Array.isArray(filePayload.posts)) candidates.push({ ts: filePayload.updatedAt || 1, posts: filePayload.posts });
+      if (localPayload && Array.isArray(localPayload.posts)) candidates.push({ ts: localPayload.updatedAt || 1, posts: localPayload.posts });
+      if (candidates.length) {
+        candidates.sort((a, b) => b.ts - a.ts);
+        return candidates[0].posts.map(normalizePost);
       }
       return DEFAULT_POSTS.map(normalizePost);
     }
 
     async function savePosts() {
-      const payload = { updatedAt: Date.now(), posts };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      const ts = Date.now();
+      const payload = { updatedAt: ts, posts };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
+      syncEmbeddedBlogDom(buildBlogHardCopyPayload(ts));
       const d = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       document.getElementById('lastUpdated').textContent = 'Last updated: ' + d;
-      if (webDirHandle) {
-        await syncBlogDataToFolder();
+      if (webDirHandle || blogHtmlHandle) {
+        await syncBlogDataToFolder(ts);
       }
     }
 
@@ -980,25 +1220,65 @@
     // Connect Web Folder
     document.getElementById('connectFolderBtn').addEventListener('click', async () => {
       if (!window.showDirectoryPicker) {
-        setAdminStatus('Your browser does not support direct folder access. Use Chrome or Edge to save files directly to your web folder.');
+        setAdminStatus('Direct folder access requires Chrome or Edge. Use "Download blog.html" to save a hard copy.');
         return;
       }
       try {
-        webDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-        const st = document.getElementById('folderStatus');
-        st.classList.add('connected');
-        st.innerHTML = `Web Folder: <strong>Connected (${esc(webDirHandle.name)})</strong> — saving files into <code>uploads/</code>`;
-        document.getElementById('syncFolderBtn').style.display = 'inline-flex';
+        let dir = null;
+        if (pendingDirHandle && !webDirHandle) {
+          const perm = await pendingDirHandle.requestPermission({ mode: 'readwrite' });
+          if (perm === 'granted') { dir = pendingDirHandle; pendingDirHandle = null; }
+        }
+        if (!dir) dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+        webDirHandle = dir;
+        await saveBlogHandle('webDir', dir);
+        updateBlogSyncBar();
         await syncBlogDataToFolder();
-        setAdminStatus(`Connected to "${webDirHandle.name}". Uploaded images, videos, and documents will save into uploads/.`);
+        setAdminStatus(`Connected to "${webDirHandle.name}". Changes now auto-save into blog.html and uploads/blog-data.js ✓`);
       } catch (err) {
         if (err.name !== 'AbortError') setAdminStatus('Folder connection cancelled or blocked.');
       }
     });
 
-    document.getElementById('syncFolderBtn').addEventListener('click', async () => {
-      if (await syncBlogDataToFolder()) setAdminStatus('Synced uploads/blog-data.js to your web folder.');
+    // Link blog.html directly
+    document.getElementById('linkBlogHtmlBtn').addEventListener('click', async () => {
+      if (!window.showOpenFilePicker) {
+        setAdminStatus('Direct file editing requires Chrome or Edge. Use "Download blog.html" to save a hard copy.');
+        return;
+      }
+      try {
+        let handle = null;
+        if (pendingHtmlHandle && !blogHtmlHandle) {
+          const perm = await pendingHtmlHandle.requestPermission({ mode: 'readwrite' });
+          if (perm === 'granted') { handle = pendingHtmlHandle; pendingHtmlHandle = null; }
+        }
+        if (!handle) {
+          const [picked] = await window.showOpenFilePicker({
+            multiple: false,
+            types: [{ description: 'Blog HTML File', accept: { 'text/html': ['.html', '.htm'] } }]
+          });
+          handle = picked;
+        }
+        const text = await (await handle.getFile()).text();
+        if (text.indexOf(BLOG_EMBED_START) === -1 || text.indexOf(BLOG_EMBED_END) === -1) {
+          setAdminStatus('Selected file is missing blog data markers. Please select blog.html.');
+          return;
+        }
+        blogHtmlHandle = handle;
+        await saveBlogHandle('blogHtml', handle);
+        updateBlogSyncBar();
+        await syncBlogDataToFolder();
+        setAdminStatus(`Linked ${handle.name}. Every edit now auto-saves as a hard copy inside ${handle.name} ✓`);
+      } catch (err) {
+        if (err.name !== 'AbortError') setAdminStatus('Could not link blog.html: ' + err.message);
+      }
     });
+
+    document.getElementById('syncFolderBtn').addEventListener('click', async () => {
+      if (await syncBlogDataToFolder()) setAdminStatus('Hard copy saved into blog.html ✓');
+    });
+
+    document.getElementById('downloadBlogHtmlBtn').addEventListener('click', downloadUpdatedBlogHtml);
 
     // File uploaders
     document.getElementById('coverFileInput').addEventListener('change', async e => {
@@ -1133,6 +1413,7 @@
         adminWorkspace.classList.add('unlocked');
         resetForm();
         renderAdminList();
+        restoreSavedBlogHandles();
       } else {
         document.getElementById('loginStatus').textContent = 'Incorrect passcode.';
       }
@@ -1365,15 +1646,20 @@
         const raw = localStorage.getItem(SOCIAL_STORAGE_KEY);
         if (raw) localData = JSON.parse(raw);
       } catch (e) {}
+      const embeddedData = readEmbeddedBlogData();
+      const embeddedSocials = embeddedData && Array.isArray(embeddedData.socials) ? embeddedData.socials : null;
       const fileSocials = window.BLOG_DATA && Array.isArray(window.BLOG_DATA.socials) ? window.BLOG_DATA.socials : null;
+      if (embeddedSocials && embeddedSocials.length) return mergeSocialDefaults(embeddedSocials);
       if (fileSocials && fileSocials.length) return mergeSocialDefaults(fileSocials);
       if (Array.isArray(localData) && localData.length) return mergeSocialDefaults(localData);
       return JSON.parse(JSON.stringify(DEFAULT_SOCIALS));
     }
 
     async function saveSocials() {
-      localStorage.setItem(SOCIAL_STORAGE_KEY, JSON.stringify(socials));
-      if (webDirHandle) await syncBlogDataToFolder();
+      const ts = Date.now();
+      try { localStorage.setItem(SOCIAL_STORAGE_KEY, JSON.stringify(socials)); } catch (e) {}
+      syncEmbeddedBlogDom(buildBlogHardCopyPayload(ts));
+      if (webDirHandle || blogHtmlHandle) await syncBlogDataToFolder(ts);
     }
 
     function getInitials(name) {
