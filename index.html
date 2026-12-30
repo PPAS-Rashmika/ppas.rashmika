@@ -281,7 +281,7 @@
         name: 'P.P.A.S. Rashmika.',
         intro: 'Dynamic and technically adept Engineering Technology undergraduate at Wayamba University of Sri Lanka, specializing in Material and Nano Science Technology and ICT. Passionate about applying my skills where growth and technology go hand in hand.',
         monogram: 'PPAS',
-        avatar: '',
+        avatar: 'uploads/pp.jpg',
         cardTitle: 'Curious mind. Practical builder.',
         cardDesc: 'I enjoy learning how technology works and applying that knowledge through academic projects, prototypes and continuous skill development.',
         stat1Val: 'Engineering',
@@ -387,6 +387,7 @@
             merged[k] = { ...merged[k], ...parsed[k] };
           }
         });
+        if (!merged.profile.avatar) merged.profile.avatar = DEFAULT_DATA.profile.avatar;
         return merged;
       } catch (e) {
         return deepClone(DEFAULT_DATA);

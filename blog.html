@@ -1265,7 +1265,7 @@
         handle: 'in/p-p-a-s-rashmika-a279b2212',
         description: 'For my educational and professional interests — academic milestones, engineering technology, and career updates.',
         url: 'https://www.linkedin.com/in/p-p-a-s-rashmika-a279b2212',
-        avatar: 'Social Media Cards/linkedin.jpg',
+        avatar: 'uploads/pp.jpg',
         status: 'Live · Education & Career',
         meta: 'Professional Network',
         accent: '#0a66c2'
@@ -1277,7 +1277,7 @@
         handle: 'Social Profile',
         description: 'For my social interests — personal updates, community connections, and everyday moments.',
         url: 'https://www.facebook.com/share/1dBnjGn4ha/',
-        avatar: 'Social Media Cards/facebook.jpg',
+        avatar: 'uploads/pp.jpg',
         status: 'Live · Social Updates',
         meta: 'Community & Social',
         accent: '#1877f2'
@@ -1289,7 +1289,7 @@
         handle: '@p.p.a.s.rashmika',
         description: 'For my photography and videography interests — creative captures, visual framing, and short edits.',
         url: 'https://www.instagram.com/p.p.a.s.rashmika?lqvp=Zjg0djVzYjE5dWo4',
-        avatar: 'Social Media Cards/instagram.jpg',
+        avatar: 'uploads/pp.jpg',
         status: 'Live · Photo & Video',
         meta: 'Visual Portfolio',
         accent: '#e1306c'
@@ -1301,7 +1301,7 @@
         handle: '@PPAS-Rashmika',
         description: 'For my digital project interests — open-source repositories, web builds, scripts, and prototypes.',
         url: 'https://github.com/PPAS-Rashmika',
-        avatar: 'Social Media Cards/GitHub.jpg',
+        avatar: 'uploads/pp.jpg',
         status: 'Live · Digital Projects',
         meta: 'Code & Repositories',
         accent: '#57b8ff'
@@ -1313,7 +1313,7 @@
         handle: 'Art & Inspiration Boards',
         description: 'For my arts interests — curated art collections, creative visual boards, and design references.',
         url: 'https://pin.it/TBWpL5EbZ',
-        avatar: 'Social Media Cards/pinterest.jpg',
+        avatar: 'uploads/pp.jpg',
         status: 'Live · Arts & Boards',
         meta: 'Creative Inspiration',
         accent: '#e60023'
@@ -1325,7 +1325,7 @@
         handle: '@siliconshift.handle',
         description: 'For my knowledge sharing interests — AI, technology insights, and engineering explainers.',
         url: 'https://youtube.com/@siliconshift.handle?si=LJqI1eWjVfB_2gcM',
-        avatar: 'Social Media Cards/youtube.jpg',
+        avatar: 'uploads/pp.jpg',
         status: 'Live · Knowledge Sharing',
         meta: 'Tech & AI Channel',
         accent: '#ff3b5c'
@@ -1354,7 +1354,8 @@
       const defaultsById = Object.fromEntries(DEFAULT_SOCIALS.map(d => [d.id, d]));
       return list.map(item => {
         const def = defaultsById[item.id] || {};
-        return { ...def, ...item, avatar: item.avatar || def.avatar || '' };
+        const useDefault = !item.avatar || String(item.avatar).startsWith('Social Media Cards/');
+        return { ...def, ...item, avatar: useDefault ? (def.avatar || '') : item.avatar };
       });
     }
 
