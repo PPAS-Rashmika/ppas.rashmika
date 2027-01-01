@@ -11,8 +11,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var t=localStorage.getItem('ppasTheme');if(!t)t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f6f8fb':'#071321');}catch(e){}})();</script>
   <style>
     :root{--bg:#071321;--panel:#0d1d31;--panel2:#10243b;--text:#edf5ff;--muted:#9fb1c7;--blue:#57b8ff;--cyan:#6ce5e1;--green:#4de19c;--teal:#2bb7c4;--line:rgba(164,195,225,.15);--max:1120px}
+    html[data-theme="light"]{--bg:#f6f8fb;--panel:#ffffff;--panel2:#edf2f7;--text:#0f172a;--muted:#475569;--blue:#0284c7;--cyan:#0d9488;--green:#059669;--teal:#0d9488;--line:rgba(15,23,42,.12)}
+    .theme-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;flex-shrink:0;transition:border-color .18s,background .18s,transform .18s}
+    .theme-btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+    .theme-btn svg{width:17px;height:17px}
+    .theme-btn .icon-sun{display:none}
+    html[data-theme="light"] .theme-btn .icon-sun{display:block}
+    html[data-theme="light"] .theme-btn .icon-moon{display:none}
+    html[data-theme="light"] body{background:radial-gradient(circle at 85% 5%,rgba(2,132,199,.08),transparent 30%),var(--bg)}
+    html[data-theme="light"] .nav-wrap{background:rgba(246,248,251,.88)}
+    html[data-theme="light"] .nav-links{background:transparent}
+    html[data-theme="light"] .btn.primary{background:linear-gradient(110deg,#0284c7,#0d9488);color:#ffffff}
+    html[data-theme="light"] .hero-card{background:linear-gradient(145deg,#ffffff,#eef4fb);border-color:rgba(2,132,199,.22);box-shadow:0 18px 50px rgba(15,23,42,.08)}
+    html[data-theme="light"] .hero-card:before{background:rgba(2,132,199,.08)}
+    html[data-theme="light"] .stat{background:rgba(15,23,42,.03)}
+    html[data-theme="light"] .live-sync-bar{background:#f1f5f9}
+    html[data-theme="light"] .social-card{background:linear-gradient(160deg,#ffffff,#f1f5f9);box-shadow:0 10px 30px rgba(15,23,42,.06)}
+    html[data-theme="light"] .social-card:hover{box-shadow:0 14px 36px rgba(15,23,42,.1)}
+    html[data-theme="light"] .social-avatar{background:#e2e8f0}
+    html[data-theme="light"] .social-avatar-fallback{background:linear-gradient(135deg,rgba(2,132,199,.12),#e2e8f0);color:#0f172a}
+    html[data-theme="light"] .social-platform-badge{background:#ffffff;box-shadow:0 3px 8px rgba(15,23,42,.14)}
+    html[data-theme="light"] .social-platform-tag{background:rgba(15,23,42,.04)}
+    html[data-theme="light"] .social-live-pill{background:rgba(5,150,105,.1);border-color:rgba(5,150,105,.25);color:#065f46}
+    html[data-theme="light"] .social-desc{color:#334155}
+    html[data-theme="light"] .controls-bar{background:#ffffff;box-shadow:0 6px 20px rgba(15,23,42,.04)}
+    html[data-theme="light"] .pill{background:#f1f5f9;color:#475569}
+    html[data-theme="light"] .pill.active{background:linear-gradient(110deg,#0284c7,#0d9488);color:#ffffff}
+    html[data-theme="light"] .search-box input{background:#f8fafc;color:#0f172a}
+    html[data-theme="light"] .post-card{background:#ffffff;box-shadow:0 10px 28px rgba(15,23,42,.06)}
+    html[data-theme="light"] .post-cover{background:#e2e8f0}
+    html[data-theme="light"] .tag{color:#0369a1;background:rgba(2,132,199,.08);border-color:rgba(2,132,199,.2)}
+    html[data-theme="light"] .media-badge{background:rgba(5,150,105,.1);border-color:rgba(5,150,105,.24);color:#047857}
+    html[data-theme="light"] .empty-state{background:#f8fafc}
+    html[data-theme="light"] .reader-overlay{background:rgba(15,23,42,.5)}
+    html[data-theme="light"] .reader-modal{background:#ffffff;border-color:rgba(15,23,42,.15);box-shadow:0 24px 70px rgba(15,23,42,.2)}
+    html[data-theme="light"] .reader-head{background:#f1f5f9}
+    html[data-theme="light"] .reader-close{background:#e2e8f0;color:#0f172a}
+    html[data-theme="light"] .reader-article{color:#334155}
+    html[data-theme="light"] .reader-gallery figure,html[data-theme="light"] .video-card,html[data-theme="light"] .doc-card{background:#f8fafc}
+    html[data-theme="light"] .link-chip{color:#0369a1;background:rgba(2,132,199,.08);border-color:rgba(2,132,199,.24)}
+    html[data-theme="light"] .back-to-top{background:#ffffff;color:#0f172a;box-shadow:0 6px 18px rgba(15,23,42,.1)}
+    html[data-theme="light"] .back-to-top:hover{background:#0d9488;color:#ffffff;border-color:#0d9488}
+    html[data-theme="light"] .admin-overlay{background:rgba(15,23,42,.45)}
+    html[data-theme="light"] .admin-panel{background:#ffffff;border-color:rgba(15,23,42,.16);box-shadow:0 24px 70px rgba(15,23,42,.2)}
+    html[data-theme="light"] .admin-close,html[data-theme="light"] .admin-tab,html[data-theme="light"] .admin-record,html[data-theme="light"] .admin-record-actions button,html[data-theme="light"] .social-admin-card,html[data-theme="light"] .media-box,html[data-theme="light"] .attach-item{background:#f1f5f9;color:#0f172a}
+    html[data-theme="light"] .admin-tab.active{background:linear-gradient(110deg,#0284c7,#0d9488);color:#ffffff}
+    html[data-theme="light"] .admin-login,html[data-theme="light"] .admin-editor,html[data-theme="light"] .admin-backup-bar{background:#f8fafc}
+    html[data-theme="light"] .admin-login label,html[data-theme="light"] .admin-editor label{color:#334155}
+    html[data-theme="light"] .admin-login input,html[data-theme="light"] .admin-editor input,html[data-theme="light"] .admin-editor textarea,html[data-theme="light"] .admin-editor select{background:#f8fafc;color:#0f172a}
+    html[data-theme="light"] .folder-bar{background:rgba(2,132,199,.06);border-color:rgba(2,132,199,.22)}
+    html[data-theme="light"] .folder-status{color:#334155}
+    html[data-theme="light"] .admin-danger{color:#b91c1c!important;border-color:rgba(220,38,38,.3)!important}
+    @media(max-width:960px){html[data-theme="light"] .nav-links{background:#f6f8fb}}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
     body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 85% 5%,rgba(41,129,191,.16),transparent 28%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.65}
     main{flex:1}
@@ -222,14 +275,20 @@
   <div class="nav-wrap">
     <nav class="container" aria-label="Main navigation">
       <a class="brand" href="index.html">PPAS<span>.</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
-      <div class="nav-links" id="navLinks">
-        <a href="index.html">Portfolio</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#projects">Selected work</a>
-        <a href="index.html#research">Research</a>
-        <a href="blog.html" class="active">Blog</a>
-        <a href="index.html#contact">Contact</a>
+      <div class="nav-right" style="display:flex;align-items:center;gap:12px">
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">Portfolio</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#projects">Selected work</a>
+          <a href="index.html#research">Research</a>
+          <a href="blog.html" class="active">Blog</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch to light mode" title="Toggle light/dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       </div>
     </nav>
   </div>
@@ -237,9 +296,7 @@
   <main class="container">
     <header class="blog-hero">
       <div>
-        <div class="eyebrow"><span class="dot"></span> Engineering · Technology · Notes</div>
         <h1>Blog &amp;<br><span>Articles.</span></h1>
-        <p>Notes, technical write-ups, media, and documents on Material &amp; Nano Science Technology, electronics, programming, AI workflows, and university projects.</p>
         <div class="actions">
           <a class="btn" href="index.html">Back to Portfolio</a>
         </div>
@@ -255,18 +312,6 @@
     </header>
 
     <section class="social-section reveal" id="socialHub" aria-label="Social media profiles and live updates">
-      <div class="social-head">
-        <div>
-          <div class="eyebrow"><span class="dot"></span> Social Hub · Live Profiles</div>
-          <h2>Connect &amp; Live Updates</h2>
-          <p>Follow my work across engineering, digital projects, photography, art, and knowledge sharing.</p>
-        </div>
-        <div class="live-sync-bar">
-          <span class="live-indicator"><span class="live-dot" id="globalLiveDot"></span> <span id="globalLiveLabel">Live</span></span>
-          <span id="socialSyncTime">Synced</span>
-          <button type="button" class="btn sm" id="refreshSocialBtn" title="Refresh live status">↻ Refresh</button>
-        </div>
-      </div>
       <div class="social-grid" id="socialGrid"></div>
     </section>
 
@@ -1135,6 +1180,25 @@
     // Mobile Nav
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
+    const themeToggle = document.getElementById('themeToggle');
+    const syncThemeUI = (theme) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f8fb' : '#071321');
+      if (themeToggle) {
+        const label = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.setAttribute('title', label);
+      }
+    };
+    syncThemeUI(document.documentElement.getAttribute('data-theme') || 'dark');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        syncThemeUI(next);
+        try { localStorage.setItem('ppasTheme', next); } catch (e) {}
+      });
+    }
     menuBtn.addEventListener('click', () => {
       const open = navLinks.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
@@ -1696,13 +1760,8 @@
                   <span class="social-platform-tag">${esc(s.platform)}</span>
                 </div>
                 <div class="social-handle">${esc(s.handle || '')}</div>
-                <div class="social-live-pill">
-                  <span class="live-dot${isOnline ? '' : ' offline'}" style="width:6px;height:6px"></span>
-                  <span>${esc(statusText)}</span>
-                </div>
               </div>
             </div>
-            <p class="social-desc">${esc(s.description)}</p>
             <div class="social-card-footer">
               <span class="social-live-meta">${esc(s.meta || s.platform)}</span>
               <span class="social-visit">Open ${esc(s.platform)} ↗</span>
@@ -1731,7 +1790,8 @@
       await renderSocials();
     }
 
-    document.getElementById('refreshSocialBtn').addEventListener('click', refreshLiveSocialStatus);
+    const refreshSocialBtn = document.getElementById('refreshSocialBtn');
+    if (refreshSocialBtn) refreshSocialBtn.addEventListener('click', refreshLiveSocialStatus);
     window.addEventListener('online', refreshLiveSocialStatus);
     window.addEventListener('offline', refreshLiveSocialStatus);
     window.addEventListener('storage', e => {
